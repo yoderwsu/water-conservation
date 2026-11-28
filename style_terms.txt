@@ -1,0 +1,9 @@
+# Defined terms for "The Fate of Conserved Water" (main.tex and practitioner.tex).
+# Format: avoid => use. Read by yoderwsu/writing-standards/style_check.py.
+real water => basin water
+freed withdrawal => reported saving
+routing kernel => transfer kernel
+lag kernel => transfer kernel
+re-use => reuse
+paradox of irrigation efficiency => irrigation-efficiency paradox
+slow return => lagged return
