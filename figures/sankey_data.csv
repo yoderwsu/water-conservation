@@ -1,21 +1,13 @@
-scenario,label,part,part_label,basin,value
-base,"Baseline: unlined canals, surface irrigation",left,Left in river,early,0
-base,"Baseline: unlined canals, surface irrigation",quick,Tailwater (quick return),early,10
-base,"Baseline: unlined canals, surface irrigation",seep,Seepage + percolation,late,45
-base,"Baseline: unlined canals, surface irrigation",oet,Other ET,dep,5
-base,"Baseline: unlined canals, surface irrigation",crop,Crop ET,dep,40
-a,"A·protected: fallow 20%, water into trust",left,Left in river,early,20
-a,"A·protected: fallow 20%, water into trust",quick,Tailwater (quick return),early,8
-a,"A·protected: fallow 20%, water into trust",seep,Seepage + percolation,late,36
-a,"A·protected: fallow 20%, water into trust",oet,Other ET,dep,4
-a,"A·protected: fallow 20%, water into trust",crop,Crop ET,dep,32
-cp,"C·protected: modernize, saving into trust",left,Left in river,early,50
-cp,"C·protected: modernize, saving into trust",quick,Tailwater (quick return),early,2
-cp,"C·protected: modernize, saving into trust",seep,Seepage + percolation,late,6
-cp,"C·protected: modernize, saving into trust",oet,Other ET,dep,2
-cp,"C·protected: modernize, saving into trust",crop,Crop ET,dep,40
-cr,"C·local reuse: modernize, saving reused",left,Left in river,early,0
-cr,"C·local reuse: modernize, saving reused",quick,Tailwater (quick return),early,4
-cr,"C·local reuse: modernize, saving reused",seep,Seepage + percolation,late,12
-cr,"C·local reuse: modernize, saving reused",oet,Other ET,dep,4
-cr,"C·local reuse: modernize, saving reused",crop,Crop ET,dep,80
+scenario,title,code,part,before,after_practice,share_protected,share_local_reuse
+a,"Fallow 20%, water into trust",A·protected,crop,40,32,1,0
+a,"Fallow 20%, water into trust",A·protected,oet,5,4,1,0
+a,"Fallow 20%, water into trust",A·protected,quick,10,8,1,0
+a,"Fallow 20%, water into trust",A·protected,seep,45,36,1,0
+cp,"Modernize, water into trust",C·protected,crop,40,40,1,0
+cp,"Modernize, water into trust",C·protected,oet,5,2,1,0
+cp,"Modernize, water into trust",C·protected,quick,10,2,1,0
+cp,"Modernize, water into trust",C·protected,seep,45,6,1,0
+cr,"Modernize, water reused locally",C·local reuse,crop,40,40,0,1
+cr,"Modernize, water reused locally",C·local reuse,oet,5,2,0,1
+cr,"Modernize, water reused locally",C·local reuse,quick,10,2,0,1
+cr,"Modernize, water reused locally",C·local reuse,seep,45,6,0,1

@@ -1,6 +1,6 @@
 # The Fate of Conserved Water
 
-LaTeX source for a framework paper by Jonathan Yoder (School of Economic Sciences, Washington State University). The paper traces what happens to water that a conservation program reports as saved. It separates savings that reduce depletion ("wet") from savings that only remove return flow ("dry"), follows the freed water to its destinations (protection, local reuse, transfer, banking), and places the gains and losses in space and time. The paper then derives a typology of practices and draws each case as a two-ledger Sankey diagram.
+LaTeX source for a framework paper by Jonathan Yoder (School of Economic Sciences, Washington State University). The paper traces what happens to water that a conservation program reports as saved. It separates savings that reduce depletion ("wet") from savings that only remove return flow ("dry"), follows the freed water to its destinations (protection, local reuse, transfer, banking), and places the gains and losses in space and time. The paper then derives a typology of practices and draws each case as a before-and-after Sankey diagram.
 
 Status: working draft for a journal submission.
 
@@ -16,9 +16,9 @@ The Overleaf project is the copy that Jon and co-authors edit by hand. This repo
 | `practitioner.tex` | Placeholder for a plain-language companion: the same framework in words, with no equations, for water managers and program staff. Candidate venues: *The Water Report* and the *Journal of Contemporary Water Research & Education*. Shares `refs.bib` and `figures/`. |
 | `refs.bib` | Bibliography. `wadraft2026` is a placeholder for an unpublished 2026 Washington conservation report. |
 | `figures/classification.tex` | TikZ flowchart that assigns a practice code (Figure 1). |
-| `figures/sankey_data.csv` | Flow values for the Sankey panels. |
+| `figures/sankey_data.csv` | Water balance of each scenario before and with the practice in place, and the shares of freed water protected and reused, for the Sankey figure. |
 | `figures/make_sankey.py` | Script that draws `figures/sankey.pdf` from the CSV. |
-| `figures/sankey.pdf` | Two-ledger Sankey figure (Figure 2), committed because Overleaf cannot run Python. |
+| `figures/sankey.pdf` | Before-and-after Sankey figure (Figure 2), committed because Overleaf cannot run Python. |
 | `CLAUDE.md` | Conventions and the Overleaf sync workflow for Claude Code sessions. |
 
 ## Build

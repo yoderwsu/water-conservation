@@ -1,6 +1,6 @@
 # The Fate of Conserved Water — manuscript repo
 
-Jon Yoder (Washington State University). A conceptual framework paper on what happens to "conserved" water: consumptive vs non-consumptive savings, the fate of freed water (protection, local reuse, transfer, banking), and timing/location effects, with a typology and two-ledger Sankey diagrams. The target is a journal manuscript; it is written in LaTeX and edited in Overleaf.
+Jon Yoder (Washington State University). A conceptual framework paper on what happens to "conserved" water: consumptive vs non-consumptive savings, the fate of freed water (protection, local reuse, transfer, banking), and timing/location effects, with a typology and before-and-after Sankey diagrams. The target is a journal manuscript; it is written in LaTeX and edited in Overleaf.
 
 ## Files
 
