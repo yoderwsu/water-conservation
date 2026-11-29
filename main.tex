@@ -161,7 +161,7 @@ Here $\Delta W_x$ is the change in withdrawal at source or diversion point $x$, 
 \]
 Protected water is never withdrawn, so it appears only as the fall in $\Delta W_x$. Water that is reused locally, transferred, or banked is withdrawn again where its destination draws water, and the part not consumed returns at that destination's return points. For a surface diversion, $g_{xk}$ takes effect at once. For a well, $g_{xk}$ is a stream-depletion kernel: pumping draws down a connected stream with a lag of months to years \citep{glover1954,jenkins1968}. Each kernel is zero when its source is not connected to $k$; for surface water, that means the source lies downstream of $k$. Summed over a full year of a steady annual cycle at a node below every withdrawal and return point, Equation~\eqref{eq:routing} reduces to $-\sum_x \Delta W_x + \sum_j \Delta R_j = -\Delta D$, by Equation~\eqref{eq:dW}. Between the diversion and the return points, and within the season, it does not. That gap is the timing and location problem: more water early near the diversion, less baseflow late and downstream.
 
-\paragraph{Two simplified cases.} Two special cases show how Equation~\eqref{eq:routing} works. Both take one use with one diversion point $x$ and one return point $j$, all freed water that is not protected drawn at $x$, and two nodes: node $A$ between the diversion and the return point, and node $B$ below the return point.
+\paragraph{Three simplified cases.} Three special cases show how Equation~\eqref{eq:routing} works. Each takes one use with a surface diversion point $x$, one return point $j$, and two nodes: node $A$ between the diversion and the return point, and node $B$ below the return point. In the first two cases, all freed water that is not protected is drawn at $x$; the third adds a well.
 
 \emph{Case 1: instantaneous effects.} Suppose every connected kernel passes a change through at once. Such a kernel is the unit impulse $\delta$, for which $(\delta * f)(t) = f(t)$; in monthly time it equals one at zero lag and zero otherwise. Then $g_{xA} = g_{xB} = h_{jB} = \delta$, and $h_{jA} = 0$ because the return point lies below node $A$. Equation~\eqref{eq:routing} becomes
 \[
@@ -175,7 +175,15 @@ Node $A$ gains only the protected share of the freed water. Node $B$ gains the n
 \[
   \Delta Q_B(t) = -\Delta W_x(t) + \int_0^{\infty} \frac{1}{L}\, e^{-u/L}\, \Delta R_j(t-u)\, du .
 \]
-The first term changes flow at node $B$ during the diversion season. The second spreads the change in return flow over the following months, with a mean delay of $L$. For a practice that cuts seepage, node $B$ gains water early in the season and has less later, while its total over a steady annual cycle remains $-\Delta D$, because the kernel integrates to one. The companion web application uses this two-node form \citep{yoder2026ledger}. A well that replaces a surface diversion follows the same form, with the delay in the withdrawal kernel $g_{xB}$ instead of the transfer kernel.
+The first term changes flow at node $B$ during the diversion season. The second spreads the change in return flow over the following months, with a mean delay of $L$. For a practice that cuts seepage, node $B$ gains water early in the season and has less later, while its total over a steady annual cycle remains $-\Delta D$, because the kernel integrates to one. The companion web application uses this two-node form \citep{yoder2026ledger}.
+
+\emph{Case 3: a delayed withdrawal.} Now suppose the use replaces part of its surface diversion with pumping from a well $w$, a pure change of withdrawal source (mode~6). In each month the diversion falls by the amount the well pumps, $\Delta W_x(t) = -p(t)$ and $\Delta W_w(t) = p(t)$, and nothing else changes, so $F = 0$, $\Delta R_j = 0$, and $\Delta D = 0$. Let the well be hydraulically connected to the stream between nodes $A$ and $B$. Then $g_{xA} = g_{xB} = \delta$, $g_{wA} = 0$, and the delay sits in the stream-depletion kernel $g_{wB}$. Take it as exponential with mean lag $T$, a simple stand-in for the analytical solutions of \citet{glover1954}:
+\[
+  \Delta Q_A(t) = p(t) ,
+  \qquad
+  \Delta Q_B(t) = p(t) - \int_0^{\infty} \frac{1}{T}\, e^{-u/T}\, p(t-u)\, du .
+\]
+Node $A$ gains every unit the diversion no longer takes, at once. Node $B$ gains during the pumping season and has less flow later, as the stream depletion arrives; its total over a steady annual cycle is zero. The practice saves no water, yet it moves flow at node $B$ from late in the year to early, the timing shift that harms late-season users downstream. If the well instead draws on a reach above node $A$, node $A$ also bears the delayed depletion.
 
 \paragraph{Water availability.} A change in flow matters to other water users and to the environment only where flow is short. For each node $k$ and time $t$, let $\underline{Q}_k(t)$ be the flow needed there, such as an instream flow target or the demands of users who depend on flow at $k$. The shortfall at $k$ and its change from state 0 to state 1 are
 \begin{equation}\label{eq:shortfall}
