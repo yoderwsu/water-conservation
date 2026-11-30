@@ -48,11 +48,11 @@ Commit the regenerated `figures/sankey.pdf` so that Overleaf picks it up.
 | $W = D + R$ | Withdrawal splits into depletion and recoverable return flow (Equation 1). |
 | $D = C_b + C_n + N$ | Depletion: beneficial consumption, non-beneficial consumption, non-recoverable outflow (Equation 2). |
 | States 0, τ, 1 | Before the practice; practice in place with freed water unused; after the freed water reaches its destinations. |
-| $F = -\Delta^{\tau}W$ | Reported saving: the drop in withdrawal a practice frees, the figure programs usually report (Equation 5). |
-| $F_{\mathrm{wet}} = -\Delta^{\tau}D$, $F_{\mathrm{dry}} = -\Delta^{\tau}R$ | The parts of $F$ that reduce depletion and that only remove return flow. |
+| $F = -\Delta^{\tau}W$ | Withdrawal decrease: the drop in withdrawal a practice frees, before the freed water is used again (Equation 5). |
+| $F_{\mathrm{wet}} = -\Delta^{\tau}D$, $F_{\mathrm{dry}} = -\Delta^{\tau}R$ | Depletion decrease and return-flow decrease: the two parts of $F$. |
 | $\lambda_s, \lambda_u, \lambda_t, \lambda_b$ | Shares of $F$ that are protected, reused locally by the conserving user, transferred, and banked. |
 | $\Delta D = -F_{\mathrm{wet}} + F\sum_i \lambda_i d_i$ | Change in basin depletion (Equation 6). |
-| $\varphi = -\Delta D / F$ | Efficacy ratio: the share of the reported saving that becomes net savings. |
+| $\varphi = -\Delta D / F$ | Efficacy ratio: the share of the withdrawal decrease that becomes a net depletion decrease (the Ledger calls it the net depletion share). |
 
 The preamble of `main.tex` defines macros for this notation (`\Cb`, `\Cn`, `\Fwet`, `\Fdry`, `\dtau`, `\ind`). Use them so that notation stays consistent.
 

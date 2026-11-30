@@ -1,12 +1,16 @@
 # Defined terms for "The Fate of Conserved Water" (main.tex, practitioner.tex).
 # Format: avoid => use. Read by yoderwsu/writing-standards/style_check.py.
 # Keep in step with the definitions table (tab:definitions) and CLAUDE.md.
-real water => net savings
-basin water => net savings
+real water => net depletion decrease
+basin water => net depletion decrease
 rebound => local reuse
-freed withdrawal => reported saving
+freed withdrawal => withdrawal decrease
 routing kernel => transfer kernel
 lag kernel => transfer kernel
 re-use => reuse
 paradox of irrigation efficiency => irrigation-efficiency paradox
 late return => lagged return
+reported saving => withdrawal decrease
+net savings => net depletion decrease
+net depletion reduction => net depletion decrease
+withdrawal reduction => withdrawal decrease

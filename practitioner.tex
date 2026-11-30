@@ -46,11 +46,11 @@
 \maketitle
 
 \begin{abstract}
-\todo{Draft once the venue is chosen.} Water conservation programs report how much less water a practice withdraws. A river basin, however, gains only the part of that saving that would otherwise have been consumed or lost, and only if the saved water is not used again. This guide explains, without equations, how to tell the two apart. It sorts any practice by four questions: how much withdrawal it frees, how much of that would have been consumed, where the freed water goes, and when and where the remaining return flows reach the river. Worked examples show how the practice with the largest reported saving can deliver the smallest net savings.
+\todo{Draft once the venue is chosen.} Water conservation programs report how much less water a practice withdraws. A river basin, however, gains only the part of that decrease that would otherwise have been consumed or lost, and only if the freed water is not used again. This guide explains, without equations, how to tell the two apart. It sorts any practice by four questions: how much withdrawal it frees, how much of that would have been consumed, where the freed water goes, and when and where the remaining return flows reach the river. Worked examples show how the practice with the largest withdrawal decrease can deliver the smallest net depletion decrease.
 \end{abstract}
 
 % ===========================================================================
-\section{Why reported savings and basin savings differ}\label{sec:why}
+\section{Why a withdrawal decrease and a depletion decrease differ}\label{sec:why}
 % ===========================================================================
 
 \todo{Expand to about two pages. Open with a short case, such as canal piping in the Walla Walla Basin \citep{scherberg2018}, before the general point.}
@@ -66,8 +66,8 @@ Researchers have documented this gap in irrigation for decades \citep{seckler199
 \todo{One subsection per question, each with a one-paragraph explanation, a short example, and a ``what to ask the program'' box.}
 
 \begin{enumerate}
-  \item \textbf{How much withdrawal does the practice free?} Compare the water the use needs before the practice with the water it needs after, for the same service or the reduced service, before anyone uses the freed water again. This is the \emph{reported saving}.
-  \item \textbf{How much of the reported saving would have been consumed or lost?} Split the reported saving into a \emph{wet saving}, the part that would have been consumed or lost to the basin, and a \emph{dry saving}, the part that would have returned to the river or aquifer anyway.
+  \item \textbf{How much withdrawal does the practice free?} Compare the water the use needs before the practice with the water it needs after, for the same service or the reduced service, before anyone uses the freed water again. This is the \emph{withdrawal decrease}.
+  \item \textbf{How much of the withdrawal decrease would have been consumed or lost?} Split the withdrawal decrease into a \emph{depletion decrease}, the part that would have been consumed or lost to the basin, and a \emph{return-flow decrease}, the part that would have returned to the river or aquifer anyway. The literature calls these wet and dry savings.
   \item \textbf{Where does the freed water go?} It can stay in the river under legal protection, be used again by the conserving user (\emph{local reuse}), be transferred to another user, or be banked in an aquifer. Each destination consumes a different share of what it receives.
   \item \textbf{When and where do the remaining return flows arrive?} A practice that cuts seepage can leave more water in the river near the diversion early in the season and less in springs, wells, and downstream reaches later. A change in flow matters to others only where and when flow already falls short of what people and fish need there. A practice can save water for the basin over a year and still deepen a late-season shortage downstream.
 \end{enumerate}
@@ -79,7 +79,7 @@ Researchers have documented this gap in irrigation for decades \citep{seckler199
 \todo{Plain-language version of the types table (tab:types) in main.tex, with Washington examples. Note that the same hardware can fall in different types in different settings.}
 
 \begin{description}[leftmargin=1.2em]
-  \item[Type A: less consumption, less service.] The practice cuts the water that crops, lawns, and gardens use: fallowing, deficit irrigation, turf removal. It produces net savings and gives up some crop production or some lawns and gardens.
+  \item[Type A: less consumption, less service.] The practice cuts the water that crops, lawns, and gardens use: fallowing, deficit irrigation, turf removal. It decreases net depletion and gives up some crop production or some lawns and gardens.
   \item[Type B: less loss, same service.] The practice cuts evaporation or flow to a sink without reducing the service: evaporation control, or lining a canal over a saline aquifer.
   \item[Type C: less return flow.] The practice mostly cuts water that would have come back: lining or piping over a connected aquifer, or indoor fixtures in an inland city. The basin gains little; the timing and location of flows change.
   \item[Type D: re-timing and relocation.] The practice moves water to when and where it is needed without changing the total: managed aquifer recharge, water banking, reservoir reoperation.
@@ -94,9 +94,9 @@ Researchers have documented this gap in irrigation for decades \citep{seckler199
 An irrigation district diverts 100 units of water. Crops use 40, other evaporation takes 5, tailwater returns 10 to the river quickly, and canal seepage and deep percolation return 45 through the aquifer months later. Three options give three different answers:
 
 \begin{itemize}
-  \item \textbf{Fallow 20\% of the land and protect the saved water.} Reported saving 20; net savings 9.
-  \item \textbf{Modernize canals and sprinklers and protect the saved water.} Reported saving 50; net savings 3, and late-season return flow falls from 45 to 6.
-  \item \textbf{Modernize and let the district reuse the saved water.} Reported saving 50; basin consumption rises by 39, because the expanded irrigation consumes far more than the old system did.
+  \item \textbf{Fallow 20\% of the land and protect the freed water.} Withdrawal decrease 20; net depletion decrease 9.
+  \item \textbf{Modernize canals and sprinklers and protect the freed water.} Withdrawal decrease 50; net depletion decrease 3, and late-season return flow falls from 45 to 6.
+  \item \textbf{Modernize and let the district reuse the freed water.} Withdrawal decrease 50; net depletion increases by 39, because the expanded irrigation consumes far more than the old system did.
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -112,9 +112,9 @@ An irrigation district diverts 100 units of water. Crops use 40, other evaporati
 \todo{A one-page checklist for funding applications and environmental review, matching the disclosure template in main.tex, Section 8.}
 
 \begin{itemize}
-  \item The reported saving, split into its wet and dry parts.
+  \item The withdrawal decrease, split into its depletion decrease and return-flow decrease.
   \item The practice type (A to D) and where the freed water goes.
-  \item The share of the reported saving that becomes net savings.
+  \item The share of the withdrawal decrease that becomes a net depletion decrease.
   \item The expected change in flow at named downstream points, early and late in the season.
   \item Whether the practice deepens a shortage at any point where flow already falls short of what is needed.
 \end{itemize}
@@ -142,18 +142,19 @@ Term & Meaning & Technical paper \\
 \midrule
 Withdrawal & Water diverted or pumped by a use & $W$ \\
 Consumed or lost water & Water that leaves the basin for good: plant use, evaporation, export, flow to a sink & Depletion $D$ \\
+Service (output) & What a use delivers: a crop, a lawn, shade, or household water. Output means the same thing & -- \\
 Beneficial consumption & Plant use or evaporation that delivers the intended service & $C_b$ \\
 Non-beneficial consumption & Evaporation and plant use that deliver no service, such as soil evaporation and weeds & $C_n$ \\
 Lost outflow & Water that leaves usable reach, such as flow to a saline sink or the ocean & $N$ \\
 Return flow & Water that comes back to a usable river or aquifer & $R$ \\
-Reported saving & Drop in withdrawal for the same service, before the freed water is used again & $F$ \\
-Freed water & Water the practice makes unnecessary, before any of it is used again; the same amount as the reported saving, but just the protected share stays in the river & $F$ \\
-Wet saving & Part of the reported saving that the conserving user would otherwise have consumed, through plant use or evaporation, or sent where no one can use it again & $F_{\mathrm{wet}}$ \\
-Dry saving & Part of the reported saving that the conserving user would otherwise have returned to the river or an aquifer, where others could use it & $F_{\mathrm{dry}}$ \\
+Withdrawal decrease & Drop in withdrawal for the same service, before the freed water is used again & $F$ \\
+Freed water & Water the practice makes unnecessary, before any of it is used again; the same amount as the withdrawal decrease, but just the protected share stays in the river & $F$ \\
+Depletion decrease (wet saving) & Part of the withdrawal decrease that the conserving user would otherwise have consumed, through plant use or evaporation, or sent where no one can use it again & $F_{\mathrm{wet}}$ \\
+Return-flow decrease (dry saving) & Part of the withdrawal decrease that the conserving user would otherwise have returned to the river or an aquifer, where others could use it & $F_{\mathrm{dry}}$ \\
 Protected, local-reuse, transferred, banked shares & Shares of the freed water that go to each destination & $\lambda_s, \lambda_u, \lambda_t, \lambda_b$ \\
 Change in basin consumption & Change in water consumed or lost to the basin, from before the practice to after the freed water reaches its destinations & $\Delta D$ \\
-Net savings & Reduction in water consumed or lost to the basin once the freed water has reached its destinations. Unlike Washington's legal ``net water savings,'' it does not by itself test whether existing rights are impaired & $-\Delta D$ \\
-Basin share of the saving & Share of the reported saving that becomes net savings & Efficacy ratio $\phi$ \\
+Net depletion decrease & Decrease in water consumed or lost to the basin once the freed water has reached its destinations; when negative, net depletion increases. Unlike Washington's legal ``net water savings,'' it does not by itself test whether existing rights are impaired & $-\Delta D$ \\
+Net depletion share & Share of the withdrawal decrease that becomes a net depletion decrease; the technical paper calls it the efficacy ratio & $\phi$ \\
 Committed return flow & Return flow that downstream users or streams depend on, so that a practice that cuts it deepens a shortage somewhere downstream & -- \\
 Flow needed & Flow required at a point and time, such as an instream target or downstream demands & $\underline{Q}_k(t)$ \\
 Shortfall & Amount by which flow falls below the flow needed & $S_k(t)$ \\

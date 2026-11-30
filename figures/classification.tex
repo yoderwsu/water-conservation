@@ -13,16 +13,16 @@
 \def\xa{0}\def\xb{3.35}\def\xc{6.7}\def\xd{10.05}
 
 \node[q] (q1) at (5.025,0) {Does it reduce withdrawal \mbox{($F>0$)}?};
-\node[q, text width=6.4cm] (q2) at (\xb,-1.45) {Cuts beneficial consumption? If not, is $F$\\mostly wet or dry? (Equation~\eqref{eq:freed})};
+\node[q, text width=6.4cm] (q2) at (\xb,-1.45) {Cuts beneficial consumption? If not, is $F$ mostly\\$F_{\mathrm{wet}}$ or $F_{\mathrm{dry}}$? (Equation~\eqref{eq:freed})};
 
 \node[ty] (A) at (\xa,-3.6) {\textbf{Type A}\\Depletion cut,\\service cut\\{\scriptsize\color{black!65} fallowing, xeriscape}};
 \node[ty] (B) at (\xb,-3.6) {\textbf{Type B}\\Depletion cut,\\service kept\\{\scriptsize\color{black!65} evaporation control}};
-\node[ty] (C) at (\xc,-3.6) {\textbf{Type C}\\Return-flow cut\\(dry saving)\\{\scriptsize\color{black!65} lining over alluvium}};
+\node[ty] (C) at (\xc,-3.6) {\textbf{Type C}\\Return-flow cut\\(return-flow decrease)\\{\scriptsize\color{black!65} lining over alluvium}};
 \node[ty] (D) at (\xd,-3.6) {\textbf{Type D}\\Re-timing and\\relocation\\{\scriptsize\color{black!65} MAR, banking, ASR}};
 
 \node[q] (q3) at (5.025,-5.7) {Where does $F$ go? (Equation~\eqref{eq:fate}, $\lambda$ shares)};
 
-\node[disp] (S) at (\xa,-7.3) {\textbf{Protected} ($\lambda_s$)\\{\scriptsize\color{black!65} wet saving kept}};
+\node[disp] (S) at (\xa,-7.3) {\textbf{Protected} ($\lambda_s$)\\{\scriptsize\color{black!65} depletion decrease kept}};
 \node[disp] (U) at (\xb,-7.3) {\textbf{Local reuse} ($\lambda_u$)\\{\scriptsize\color{black!65} conserving user reuses}};
 \node[disp] (T) at (\xc,-7.3) {\textbf{Transfer} ($\lambda_t$)\\{\scriptsize\color{black!65} growth or another user}};
 \node[disp] (Bk) at (\xd,-7.3) {\textbf{Banked} ($\lambda_b$)\\{\scriptsize\color{black!65} stored for later release}};
@@ -38,8 +38,8 @@
 \draw[draw=black!55] (q2.south) -- (bus1);
 \draw[draw=black!55] (bus1 -| A.north) -- (bus1 -| C.north);
 \draw[arr] (bus1 -| A.north) -- node[right, lab]{$\Delta^{\tau} C_b<0$} (A.north);
-\draw[arr] (bus1 -| B.north) -- node[right, lab]{no; wet} (B.north);
-\draw[arr] (bus1 -| C.north) -- node[right, lab]{no; dry} (C.north);
+\draw[arr] (bus1 -| B.north) -- node[right, lab]{no; $F_{\mathrm{wet}}$} (B.north);
+\draw[arr] (bus1 -| C.north) -- node[right, lab]{no; $F_{\mathrm{dry}}$} (C.north);
 
 % types -> q3
 \coordinate (bus2) at ($(A.south)+(0,-0.3)$);

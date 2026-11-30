@@ -191,12 +191,12 @@ def draw(ax, s):
     lab(3, "gret1", f"Return flow {fmt(ret1)}",
         f"before {fmt(ret0)}, change {sgn(ret1 - ret0)}; lagged {fmt(b['seep'])} → {fmt(fin['seep'])}")
     lab(3, "guse1", f"Consumed on site {fmt(use1)}",
-        f"before {fmt(use0)}, change {sgn(use1 - use0)}; net savings {sgn(use0 - use1)}")
+        f"before {fmt(use0)}, change {sgn(use1 - use0)}; " + (f"net depletion decrease {fmt(use0 - use1)}" if use0 >= use1 else f"net depletion increase {fmt(use1 - use0)}"))
     place()
     for ci, head in enumerate(["Before: totals", "Before", "After", "After: totals"]):
         ax.text(XS[ci] + NW / 2, -6, head, ha="center", va="bottom", fontsize=6.6, color="0.35")
     ax.text(0.0, -15, f"{s['title']} ({s['code']})", fontsize=8.6, fontweight="bold", va="bottom")
-    ax.text(1.0, -15, f"Reported saving {fmt(F)} = wet {fmt(fwet)} + dry {fmt(fdry)};  net savings {sgn(use0 - use1)}",
+    ax.text(1.0, -15, f"Withdrawal decrease {fmt(F)} = depletion decrease {fmt(fwet)} + return-flow decrease {fmt(fdry)}",
             fontsize=7, ha="right", va="bottom", color="0.25")
     ax.set_xlim(0, 1)
     ax.set_ylim(H + 2, -18)
