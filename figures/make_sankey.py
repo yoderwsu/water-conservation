@@ -195,11 +195,11 @@ def draw(ax, s):
     place()
     for ci, head in enumerate(["Before: totals", "Before", "After", "After: totals"]):
         ax.text(XS[ci] + NW / 2, -6, head, ha="center", va="bottom", fontsize=6.6, color="0.35")
-    ax.text(0.0, -15, f"{s['title']} ({s['code']})", fontsize=8.6, fontweight="bold", va="bottom")
-    ax.text(1.0, -15, f"Withdrawal decrease {fmt(F)} = depletion decrease {fmt(fwet)} + return-flow decrease {fmt(fdry)}",
-            fontsize=7, ha="right", va="bottom", color="0.25")
+    ax.text(0.0, -24, f"{s['title']} ({s['code']})", fontsize=8.6, fontweight="bold", va="bottom")
+    ax.text(0.0, -15, f"Withdrawal decrease {fmt(F)} = depletion decrease {fmt(fwet)} + return-flow decrease {fmt(fdry)}",
+            fontsize=7, ha="left", va="bottom", color="0.25")
     ax.set_xlim(0, 1)
-    ax.set_ylim(H + 2, -18)
+    ax.set_ylim(H + 2, -27)
     ax.axis("off")
 
 
