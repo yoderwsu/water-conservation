@@ -14,7 +14,7 @@
 %   - No equations and no symbols in the running text. Use the words in the
 %     glossary (Table~\ref{tab:glossary}); each word maps to one symbol in
 %     main.tex. Keep the two documents in step when either changes.
-%   - Same worked example and numbers as main.tex, Section 7 (illustrative).
+%   - Same worked examples and numbers as main.tex, Section 7 (illustrative).
 %   - Shares refs.bib and figures/ with main.tex. Compile from the project
 %     root: latexmk -pdf practitioner.tex (in Overleaf, set this file as the
 %     main document).
@@ -46,7 +46,7 @@
 \maketitle
 
 \begin{abstract}
-\todo{Draft once the venue is chosen.} Water conservation programs report how much less water a practice withdraws. A river basin, however, gains only the part of that decrease that would otherwise have been consumed or lost, and only if the freed water is not used again. This guide explains, without equations, how to tell the two apart. It sorts any practice by four questions: how much withdrawal it frees, how much of that would have been consumed, where the freed water goes, and when and where the remaining return flows reach the river. Worked examples show how the practice with the largest withdrawal decrease can deliver the smallest net depletion decrease.
+\todo{Draft once the venue is chosen.} Water conservation programs report how much less water a practice withdraws. A river basin, however, gains only the part of that decrease that would otherwise have been consumed or lost, and only if the freed water is not used again. This guide explains, without equations, how to tell the two apart. It sorts any practice by four questions: how much withdrawal it frees, how much of that would have been consumed, where the freed water goes, and when and where the remaining return flows reach the river. Worked examples from irrigation, households, and industry show how the practices with the largest withdrawal decreases can deliver the smallest net depletion decreases.
 \end{abstract}
 
 % ===========================================================================
@@ -86,23 +86,25 @@ Researchers have documented this gap in irrigation for decades \citep{seckler199
 \end{description}
 
 % ===========================================================================
-\section{A worked example}\label{sec:example}
+\section{Worked examples}\label{sec:example}
 % ===========================================================================
 
-\todo{Walk through the three scenarios in words, using the Sankey figure. Numbers match main.tex, Section 7, and the Conserved Water Ledger tool.}
+\todo{Expand each pair into a short paragraph with a ``what the meter shows'' and ``what the river sees'' line. Numbers match main.tex, Section 7, and the Conserved Water Ledger tool.}
 
-An irrigation district diverts 100 units of water. Crops use 40, other evaporation takes 5, tailwater returns 10 to the river quickly, and canal seepage and deep percolation return 45 through the aquifer months later. Three options give three different answers:
+Five pairs of examples show that the withdrawal decrease is a poor guide to what the river gains. Each use starts from 100 units of water, and each pair changes one thing (Figure~\ref{fig:ledgers}). All numbers are illustrative.
 
-\begin{itemize}
-  \item \textbf{Fallow 20\% of the land and protect the freed water.} Withdrawal decrease 20; net depletion decrease 9.
-  \item \textbf{Modernize canals and sprinklers and protect the freed water.} Withdrawal decrease 50; net depletion decrease 3, and late-season return flow falls from 45 to 6.
-  \item \textbf{Modernize and let the district reuse the freed water.} Withdrawal decrease 50; net depletion increases by 39, because the expanded irrigation consumes far more than the old system did.
-\end{itemize}
+\begin{enumerate}
+  \item \textbf{Irrigation efficiency.} An irrigation district diverts 100 units. Crops use 40, other evaporation takes 5, tailwater returns 10 to the river quickly, and canal seepage and deep percolation return 45 through the aquifer months later. Piped canals and sprinklers serve the same land with 50 units. If the district keeps its water use the same and protects the freed water, the withdrawal decrease is 50 but the net depletion decrease is only 3, and the lagged return flow falls from 45 to 6. If the district keeps diverting 100 units and irrigates twice the land, net depletion increases by 39.
+  \item \textbf{Indoor fixtures in an inland city.} A utility withdraws 100 units; 55 return to the river as treated effluent. Efficient fixtures cut indoor use, and so effluent, by 12. If the utility withdraws 12 units less, net depletion does not change. If the freed water serves new homes whose lawns consume 45 percent of it, net depletion increases by 5.4.
+  \item \textbf{Rainwater harvesting.} A household on a well catches 20 units of rain from its roofs and pumps 20 units less. On the coast, where roof runoff went to the sea, net depletion decreases by the full 20. Inland, where roof runoff fed a stream, net depletion does not change: the water stays in the aquifer instead of reaching the stream.
+  \item \textbf{Fallowing and turf removal.} Both give up some service. Fallowing 20 percent of the district frees 20 units and decreases net depletion by 9. Removing lawn at the utility frees 16 units and decreases net depletion by 12.
+  \item \textbf{Industrial cooling.} Replacing once-through cooling with a cooling tower cuts withdrawal from 100 units to 4, the largest withdrawal decrease of any example. The tower cools by evaporating water, so net depletion increases by 2.
+\end{enumerate}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\textwidth]{figures/sankey.pdf}
-\caption{Each row compares the district before (left) with a conservation case (right), for the illustrative 100-unit district: water consumed on site, return flow, and water left in the river. \todo{Consider a version of this figure without symbols.}}\label{fig:sankey}
+\includegraphics[width=\textwidth]{figures/ledgers_all.pdf}
+\caption{Bar ledgers for the five pairs of examples. Each bar is one use's water, sorted by where it ends up; bands join the same fate from one bar to the next. The label above each bar gives the water consumed on site, or consumed and lost to a sink. Where a pair shares a starting point, the bar before the practice sits between the two results.}\label{fig:ledgers}
 \end{figure}
 
 % ===========================================================================
