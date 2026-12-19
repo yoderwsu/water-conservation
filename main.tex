@@ -143,7 +143,7 @@ In state $\tau$, the new practice $\bm z^1$ is in place and delivers the service
   \SW &= \SD + \LR , & \SD &= \SC + \SN .
 \end{aligned}
 \end{equation}
-The last line follows from Equations~\eqref{eq:dW} and~\eqref{eq:dD} applied to the step from state 0 to state $\tau$. $\SC$ is the consumption savings and $\SN$ the outflow savings. Each term is positive when the practice lowers its component; a negative value means the component rises, as when a cooling tower raises depletion. The words carry the normative reading. Depletion savings leave water in the basin for others or for the stream. A return-flow loss is water that the use no longer returns, which others downstream were already receiving. $\SW$ is the number programs usually report. In the terms of \citet{seckler1996}, $\SD$ is the ``wet'' part of a saving and $\LR$ the ``dry'' part. A cut in beneficial consumption ($\dtau \Cb < 0$) also means lost service, such as fewer irrigated acres or less lawn.
+The last line follows from Equations~\eqref{eq:dW} and~\eqref{eq:dD} applied to the step from state 0 to state $\tau$. Each savings term is defined as a reduction in its component: the withdrawal savings $\SW$ are the reduction in withdrawal, the depletion savings $\SD$ the reduction in depletion, the \emph{consumption savings} $\SC$ the reduction in consumptive use, and the \emph{outflow savings} $\SN$ the reduction in non-recoverable outflow. The return-flow loss $\LR$ is the reduction in return flow. Each term is positive when the practice lowers its component; a negative value means the component rises, as when a cooling tower raises depletion. The words carry the normative reading. Depletion savings leave water in the basin for others or for the stream. A return-flow loss is water that the use no longer returns, which others downstream were already receiving. $\SW$ is the number programs usually report. In the terms of \citet{seckler1996}, $\SD$ is the ``wet'' part of a saving and $\LR$ the ``dry'' part. A cut in beneficial consumption ($\dtau \Cb < 0$) also means lost service, such as fewer irrigated acres or less lawn.
 
 \paragraph{Conservation fate equation.} The freed water $\SW$ does not disappear. In the step from state $\tau$ to state 1, it goes to four destinations $i$, in shares $\lambda_i$ that sum to one. Destination $s$ is water left in the source and legally protected, for example as a trust water right. Like a diversion right, a trust water right or an instream flow rule is subject to priority: it protects the water within specified reaches against junior users, not against more senior ones. Destination $u$ is \emph{local reuse}: water that the conserving user, the proprietor, puts back to use on more acres, as a fuller supply under proration, or on new crops. Destination $t$ is water transferred to another user, such as new housing or a junior right holder. Destination $b$ is water deliberately banked or recharged. These destinations correspond to the four ``paracommoners'' of \citet{lankford2023}: proprietor, neighbour, nature, and society. Each destination depletes a fraction $d_i$ of the water it receives, with $d_s = 0$ for protected water, so this step adds $\SW \sum_i \lambda_i d_i$ to depletion. The change in basin depletion over the whole move from state 0 to state 1, and the \emph{efficacy ratio} $\phi$, are therefore
 \begin{align}
@@ -402,8 +402,13 @@ One open question needs an early decision: where the accounting domain boundary 
 
 A conservation practice is usually credited with withdrawal savings. A river basin gains only the part that would otherwise have been consumed or lost, and only if that part is not consumed again. The framework in this paper traces the difference. It splits any withdrawal savings into depletion savings and return-flow loss and follows the freed water to its destinations. It then places the gains and losses in space and time and compares the resulting flows with the flow needed at each place and time. Four types and four dispositions follow. Bar ledgers display the result for any practice in any sector, and a withdrawal--depletion plane compares practices on one scale.
 
-The framework also shows when conservation harms third parties. The practices with the largest withdrawal savings can be those that remove return flow. Their withdrawal savings can come from water that downstream users, groundwater pumpers, and streams were already using. Freed water that is consumed again makes the harm larger. Programs could make these effects visible before they fund a practice. They would report the depletion and return-flow loss, the disposition of the freed water, and the change in late-season flow at named downstream points.
+The framework also shows when conservation harms third parties. The practices with the largest withdrawal savings can be those that remove return flow. Their withdrawal savings can come from water that downstream users, groundwater pumpers, and streams were already using. Freed water that is consumed again makes the harm larger. Programs could make these effects visible before they fund a practice. They would report the depletion savings and the return-flow loss, the disposition of the freed water, and the change in late-season flow at named downstream points.
 
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
 % ===========================================================================
 \appendix
 \section{Terms and notation}\label{app:definitions}
@@ -442,12 +447,12 @@ Accounting domain & The field, district, service area, or sub-basin over which t
 \multicolumn{3}{@{}l}{\emph{Practice, states, savings, and losses}} \\
 Practice & The identifiable activities and investments that make up a conservation practice, such as miles of canal piped or acres fallowed & $\bm z$ (Appendix~\ref{app:practice}) \\
 Before, practice in place, after & Before the practice; with the practice in place and withdrawing only what it needs, none of the freed water yet used (a counterfactual, not a time); after the freed water reaches its destinations. Each is a steady annual water balance & States $0$, $\tau$, $1$; $\dtau X \equiv X(\bm z^1) - X(\bm z^0)$, $\Delta X \equiv X^{1} - X^{0}$ \\
-Withdrawal savings & Drop in withdrawal for the same or the reduced service, before the freed water is used again & $\SW \equiv -\dtau W$ \\
+Withdrawal savings & Reduction in withdrawal for the same or the reduced service, before the freed water is used again & $\SW \equiv -\dtau W$ \\
 Freed water & The water a practice makes unnecessary for the original or the reduced service, before any of it is used again; equal in volume to the withdrawal savings. The protected share stays unwithdrawn; local reuse, transfer, and banking withdraw the rest again & volume $\SW$ \\
-Depletion savings (wet saving) & Part of the withdrawal savings that the conserving use would otherwise have consumed (as ET or evaporation) or sent beyond usable reach (to a sink, an export, or an unusable aquifer): the drop in that use's depletion & $\SD \equiv -\dtau D = \SC + \SN$ \\
-Consumption savings & Part of the depletion savings that the use would otherwise have consumed & $\SC \equiv -\dtau C$ \\
-Outflow savings & Part of the depletion savings that the use would otherwise have sent beyond usable reach & $\SN \equiv -\dtau N$ \\
-Return-flow loss (dry saving) & Part of the withdrawal savings that the conserving use would otherwise have returned to a usable river or aquifer, where others were receiving it: the drop in that use's return flow & $\LR \equiv -\dtau R$ \\
+Depletion savings (wet saving) & Reduction in depletion: the part of the withdrawal savings that the conserving use would otherwise have consumed (as ET or evaporation) or sent beyond usable reach (to a sink, an export, or an unusable aquifer) & $\SD \equiv -\dtau D = \SC + \SN$ \\
+Consumption savings & Reduction in consumptive use: the part of the depletion savings that the use would otherwise have consumed & $\SC \equiv -\dtau C$ \\
+Outflow savings & Reduction in non-recoverable outflow: the part of the depletion savings that the use would otherwise have sent beyond usable reach & $\SN \equiv -\dtau N$ \\
+Return-flow loss (dry saving) & Reduction in return flow: the part of the withdrawal savings that the conserving use would otherwise have returned to a usable river or aquifer, where others were receiving it & $\LR \equiv -\dtau R$ \\
 Change in basin depletion & Change in water consumed or lost to the basin, from before the practice to after the freed water reaches its destinations & $\Delta D$ \\
 Net depletion decrease & Decrease in basin depletion once the freed water has reached its destinations; when negative, net depletion increases. Unlike the statutory ``net water savings'' \citep{rcw9042020}, it does not by itself test for impairment of existing rights & $-\Delta D$ \\
 Net withdrawal decrease & Decrease in withdrawal at the diversion once the freed water has reached its destinations; what a meter on the diversion shows & $-\Delta W$ \\
@@ -557,7 +562,5 @@ Lining saves the seepage it prevents and the seepage, evaporation, and outflow o
 
 \paragraph{Gradual adoption.} If a program is adopted over several years, let $\bm z_t$ be the practice in year $t$, with $\bm z_{t+1} = \bm z_t + \bm u_t$ for the activities and investments $\bm u_t$ added in year $t$. The annual practice effect is the difference $X(\bm z_{t+1}) - X(\bm z_t) \approx \nabla X(\bm z_t) \cdot \bm u_t$, and these differences telescope to $\dtau X = X(\bm z_T) - X(\bm z_0)$ over the program. Each year's balance is a steady annual balance only if return lags are short relative to a year. Where they are long, as for canal seepage that reaches a stream through an aquifer, the routing kernels of Equation~\eqref{eq:routing} carry the transition from one year's balance to the next.
 
-\bibliographystyle{plainnat}
-\bibliography{refs}
 
 \end{document}
