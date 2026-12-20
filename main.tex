@@ -101,6 +101,51 @@ Mode & What the practice changes & What changes in the water balance & Effect on
 \end{tabularx}
 \end{table}
 
+% --- Candidate replacement for Table 1 (tab:modes), added 2026-12-20 for Jon's review.
+% --- Same six modes, each defined by the restriction it places on the equations of Section 3.
+\begin{table}[htbp]
+\centering
+\caption{The six modes in terms of the equations of Section~\ref{sec:identity} (candidate replacement for Table~\ref{tab:modes}). Each row is the mode alone, all else held fixed. Modes 1, 2, 4, 5, and 6 change the practice $\bm z$ and leave the disposition shares at $\lambda_s = 1$, so state 1 equals state $\tau$ and $\Delta X = \dtau X$. Mode 3 holds $\bm z$ fixed and changes only the step from state $\tau$ to state 1. Here $X \in \{W, D, R, C, \Cb, \Cn, N\}$; $x$ indexes withdrawal points and $j$ return points, each defined by its location and its path to the stream, so that $g_{xk}$ and $h_{jk}$ stay fixed.}\label{tab:modes-math}
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{@{}P{1.9cm}LLP{2.6cm}P{2.3cm}@{}}
+\toprule
+Mode & Defining change & Implied by Equations~\eqref{eq:dW}--\eqref{eq:fate} & Change in withdrawal & Enters Equation~\eqref{eq:routing} through \\
+\midrule
+1. Scale &
+$\dtau X = -\sigma X^0$ for every $X$, with $0 < \sigma \le 1$ &
+$\SW = \sigma W^0$, $\SD = \sigma D^0$, $\LR = \sigma R^0$; $\dtau \Cb < 0$ (Type A) &
+$\Delta W = -\SW$ &
+$\Delta W_x$ and $\Delta R_j$ in proportion \\
+2. Partition &
+$\dtau \Cb = 0$; $\dtau \Cn$, $\dtau N$, $\dtau R$ free &
+$\SW = -(\dtau \Cn + \dtau N + \dtau R)$, $\SD = -(\dtau \Cn + \dtau N)$, $\LR = -\dtau R$ &
+$\Delta W = -\SW$ &
+$\Delta W_x$ and $\Delta R_j$ \\
+3. Disposition &
+$\bm z^1$ fixed; $\lambda_i$, $d_i$ set the step from $\tau$ to 1 &
+$D^1 - D^\tau = \SW \sum_i \lambda_i d_i$, so $\Delta D = -\SD + \SW \sum_i \lambda_i d_i$; $\phi = \SD/\SW - \sum_i \lambda_i d_i$ &
+$W^1 - W^\tau = (1-\lambda_s)\SW$, so $\Delta W = -\lambda_s \SW$ &
+Draw and return points of each destination $i \ne s$ \\
+4. Return routing &
+$\Delta R_j \ne 0$ for some $j$, with $\sum_j \Delta R_j = 0$ &
+$\Delta X = 0$ for every $X$; $\SW = \SD = \LR = 0$ &
+$\Delta W = 0$ &
+$h_{jk}$ only \\
+5. Quality &
+$\dtau N = -\dtau R \ne 0$; $\dtau W = \dtau C = 0$ &
+$\SW = \SC = 0$, $\SD = \SN = -\LR$; $\Delta D = \Delta N$ &
+$\Delta W = 0$ &
+$h_{jk}$ (return flow lost to or regained from $N$) \\
+6. Withdrawal source &
+$\Delta W_x \ne 0$ for some $x$, with $\sum_x \Delta W_x = 0$ &
+$\Delta X = 0$ for every $X$; $\SW = \SD = \LR = 0$ &
+$\Delta W = 0$; $\Delta W_x \ne 0$ &
+$g_{xk}$ only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 Two consequences shape the equations that follow. First, \emph{observed withdrawal is an unreliable indicator}. Withdrawal can fall with no change in depletion, when mode~2 removes only return flow. Withdrawal can also stay flat while depletion rises, when local reuse under mode~3 follows mode~2. The equations therefore track the change in every part of the water balance, not withdrawal alone. Second, \emph{some practices act on water that is never withdrawn}. Rainwater harvesting, cover crops, and land-cover change alter evapotranspiration (ET) of precipitation. The framework handles them by replacing withdrawal with total water input, withdrawal plus effective precipitation, throughout. This substitution matches the distinction, in water accounting for basins, between ET supplied by precipitation and incremental ET supplied by withdrawals \citep{karimi2013}.
 
 % ===========================================================================
@@ -129,7 +174,7 @@ For practices that act on precipitation (Section~\ref{sec:modes}), $W$ is replac
 \end{align}
 These identities hold regardless of the cause of the change, including changes that leave $W$ unchanged, and for the change between any two states of a use. For example, point-of-use reporting records $-\Delta W$, the reduction in withdrawal. The basin experiences $\Delta D$, the change in depletion, and the gap between the two is the change in return flow, $\Delta R$.\footnote{The identities also imply that the percentage change in $W$ is the weighted sum of the percentage changes in its components, each weighted by its initial share of withdrawal: $\delta W = \sum_{i} \omega_i\, \delta X_i$ for $X_i \in \{\Cb, \Cn, N, R\}$, where $\delta X_i \equiv \Delta X_i / X_i^0$, $\omega_i \equiv X_i^0 / W^0$, $\sum_i \omega_i = 1$, and superscript 0 denotes values in state 0.}
 
-We identify six \emph{modes} through which a conservation practice alters the path of water from the point where the practice is applied to its fate within the basin: \emph{scale}, \emph{partition}, \emph{disposition}, \emph{return routing}, \emph{quality}, and \emph{withdrawal source} (Table~\ref{tab:modes}). We define each mode as a pure change, all else held fixed, thought any given conservation practice commonly acts through several modes. In the notation above, they act as follows. Mode~1 (scale) shrinks $W$, $\Cb$, $\Cn$, $N$, and $R$ in proportion. Mode~2 (partition) holds the service, and with it $\Cb$, fixed and changes how the rest of the withdrawal divides among $\Cn$, $N$, and $R$. Because $\Delta \Cb = 0$, Equations~\eqref{eq:dW} and~\eqref{eq:dD} give $\Delta W = \Delta \Cn + \Delta N + \Delta R$: withdrawal falls by exactly the net decrease in these losses. Putting the freed water to use again is mode~3, and moving water between $N$ and $R$ with no change in their sum is mode~5. Mode~3 (disposition) acts through the destinations of the freed water in Equation~\eqref{eq:fate} below. Mode~4 (return routing) leaves $W$ and all its components unchanged and acts only through where and when return flows arrive, through the transfer kernels of Equation~\eqref{eq:routing} below. Mode~5 (quality) reclassifies return flow while withdrawal and consumption stay the same: $\Delta N = -\Delta R$, so $\Delta D = \Delta N$ although $\Delta W = 0$. Mode~6 (withdrawal source) moves withdrawal among sources or diversion points: with $W_x$ the withdrawal at source or diversion point $x$, $\Delta W_x \neq 0$ while $\sum_x \Delta W_x = 0$. It acts through the withdrawal kernels of Equation~\eqref{eq:routing}.
+We identify six \emph{modes} through which a conservation practice alters the path of water from the point where the practice is applied to its fate within the basin: \emph{scale}, \emph{partition}, \emph{disposition}, \emph{return routing}, \emph{quality}, and \emph{withdrawal source} (Table~\ref{tab:modes}). We define each mode as a pure change, all else held fixed, though any given conservation practice commonly acts through several modes. In the notation above, they act as follows. Mode~1 (scale) shrinks $W$, $\Cb$, $\Cn$, $N$, and $R$ in proportion. Mode~2 (partition) holds beneficial consumption fixed, $\Delta \Cb = 0$, and changes how the rest of the withdrawal divides among $\Cn$, $N$, and $R$. Equations~\eqref{eq:dW} and~\eqref{eq:dD} then give $\Delta W = \Delta \Cn + \Delta N + \Delta R$: withdrawal falls by exactly the net decrease in these losses. Putting the freed water to use again is mode~3, and moving water between $N$ and $R$ with no change in their sum is mode~5. Mode~3 (disposition) acts through the destinations of the freed water in Equation~\eqref{eq:fate} below. Mode~4 (return routing) leaves $W$ and all its components unchanged and acts only through where and when return flows arrive, through the transfer kernels of Equation~\eqref{eq:routing} below. Mode~5 (quality) reclassifies return flow while withdrawal and consumption stay the same: $\Delta N = -\Delta R$, so $\Delta D = \Delta N$ although $\Delta W = 0$. Mode~6 (withdrawal source) moves withdrawal among sources or diversion points: with $W_x$ the withdrawal at source or diversion point $x$, $\Delta W_x \neq 0$ while $\sum_x \Delta W_x = 0$. It acts through the withdrawal kernels of Equation~\eqref{eq:routing}.
 
 \paragraph{Savings and the intermediate state $\tau$.} For modes 1 and 2, we separate the technical effect of a practice from what is then done with the water it frees. To do so, we add an intermediate state $\tau$. Like states 0 and 1, $\tau$ indexes a configuration of the use, not a moment in time. Each state is a steady annual water balance: every component is a volume per year over a full annual cycle, so the lag between a withdrawal and its return does not enter Equations~\eqref{eq:W}--\eqref{eq:dD}; lags enter only through the kernels of Equation~\eqref{eq:routing}. The three states differ in two things only: the practice, written as a vector $\bm z$ of identifiable activities and investments (Appendix~\ref{app:practice}), and the disposition shares $\lambda_i$ introduced below. Let $X(\bm z)$ be the steady annual value of component $X$ when the use operates with practice $\bm z$ and withdraws only what that practice requires to deliver its service. Then
 \begin{equation}\label{eq:states}
