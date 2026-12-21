@@ -79,8 +79,8 @@ Researchers have documented this gap in irrigation for decades \citep{seckler199
 \todo{Plain-language version of the types table (tab:types) in main.tex, with Washington examples. Note that the same hardware can fall in different types in different settings.}
 
 \begin{description}[leftmargin=1.2em]
-  \item[Type A: less consumption, less service.] The practice cuts the water that crops, lawns, and gardens use: fallowing, deficit irrigation, turf removal. It decreases net depletion and gives up some crop production or some lawns and gardens.
-  \item[Type B: less loss, same service.] The practice cuts evaporation or flow to a sink without reducing the service: evaporation control, or lining a canal over a saline aquifer.
+  \item[Type A: less beneficial consumption.] The practice cuts the water that crops, lawns, and gardens use: fallowing, deficit irrigation, turf removal. It decreases depletion and gives up some crop production or some lawns and gardens.
+  \item[Type B: less loss, same beneficial consumption.] The practice cuts evaporation or flow to a sink without reducing the water that crops or lawns use: evaporation control, or lining a canal over a saline aquifer.
   \item[Type C: less return flow.] The practice mostly cuts water that would have come back: lining or piping over a connected aquifer, or indoor fixtures in an inland city. The basin gains little; the timing and location of flows change.
   \item[Type D: re-timing and relocation.] The practice moves water to when and where it is needed without changing the total: managed aquifer recharge, water banking, reservoir reoperation.
 \end{description}
@@ -97,7 +97,7 @@ Five pairs of examples show that withdrawal savings are a poor guide to what the
   \item \textbf{Irrigation efficiency.} An irrigation district diverts 100 units. Crops use 40, other evaporation takes 5, tailwater returns 10 to the river quickly, and canal seepage and deep percolation return 45 through the aquifer months later. Piped canals and sprinklers serve the same land with 50 units. If the district keeps its water use the same, the withdrawal savings are 50 but the depletion savings are only 3, and the lagged return flow falls from 45 to 6. If the district keeps diverting 100 units and irrigates twice the land, the withdrawal savings are zero and depletion increases by 39.
   \item \textbf{Indoor fixtures in an inland city.} A utility withdraws 100 units; 55 return to the river as treated effluent. Efficient fixtures cut indoor use, and so effluent, by 12. If the utility withdraws 12 units less, depletion does not change. If the utility uses the 12 units to serve new homes whose lawns consume 45 percent of it, the withdrawal savings are zero and depletion increases by 5.4.
   \item \textbf{Rainwater harvesting.} A household on a well catches 20 units of rain from its roofs and pumps 20 units less. On the coast, where roof runoff went to the sea, depletion decreases by the full 20. Inland, where roof runoff fed a stream, depletion does not change: the water stays in the aquifer instead of reaching the stream.
-  \item \textbf{Fallowing and turf removal.} Both give up some service. Fallowing 20 percent of the district saves 20 units of withdrawal and 9 of depletion. Removing lawn at the utility saves 16 units of withdrawal and 12 of depletion.
+  \item \textbf{Fallowing and turf removal.} Both give up part of what the water was for. Fallowing 20 percent of the district saves 20 units of withdrawal and 9 of depletion. Removing lawn at the utility saves 16 units of withdrawal and 12 of depletion.
   \item \textbf{Industrial cooling.} Replacing once-through cooling with a cooling tower cuts withdrawal from 100 units to 4, the largest withdrawal savings of any example. The tower cools by evaporating water, so depletion increases by 2.
 \end{enumerate}
 
@@ -144,9 +144,8 @@ Term & Meaning & Technical paper \\
 \midrule
 Withdrawal & Water diverted or pumped by a use & $W$ \\
 Consumed or lost water & Water that leaves the basin for good: plant use, evaporation, export, flow to a sink & Depletion $D$ \\
-Service (output) & What a use delivers: a crop, a lawn, shade, or household water. Output means the same thing & -- \\
-Beneficial consumption & Plant use or evaporation that delivers the intended service & $C_b$ \\
-Non-beneficial consumption & Evaporation and plant use that deliver no service, such as soil evaporation and weeds & $C_n$ \\
+Beneficial consumption & Plant use or evaporation that the use is for, such as crop or lawn ET & $C_b$ \\
+Non-beneficial consumption & Evaporation and plant use that the use is not for, such as soil evaporation and weeds & $C_n$ \\
 Lost outflow & Water that leaves usable reach, such as flow to a saline sink or the ocean & $N$ \\
 Return flow & Water that comes back to a usable river or aquifer & $R$ \\
 Withdrawal savings & Reduction in withdrawal at the conserving site, net of any water it puts back to use there & $S_W$ \\
