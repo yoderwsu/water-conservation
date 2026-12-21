@@ -42,7 +42,7 @@
 \newcommand{\LR}{L_R}                       % return-flow loss, -Delta R at the site
 \newcommand{\ind}{\mathbf{1}}               % indicator function
 % Site quantities are plain symbols. Downgradient quantities (surface water and
-% groundwater beyond the site) carry an arrow beneath; add _k for a node.
+% groundwater beyond the site) carry an arrow beneath; add _k only for a specific location.
 \newcommand{\dg}[1]{\underaccent{\scriptstyle\rightarrow}{#1}}      % one symbol: \dg{D}, \dg{D}_k
 \newcommand{\dgl}[1]{\underaccent{\scriptstyle\longrightarrow}{#1}} % an expression: \dgl{\Delta W}
 
@@ -134,17 +134,17 @@ Site points; off site, draw and return points of each destination $i \ne s$ \\
 $\Delta R_j \ne 0$ for some $j$, with $\sum_j \Delta R_j = 0$ &
 $\Delta X = 0$ for every $X$; $\SW = \SD = \LR = 0$ &
 $\Delta W = 0$ &
-$h_{jk}$ only \\
+Return kernels only \\
 5. Quality &
 $\Delta N = -\Delta R \ne 0$; $\Delta W = \Delta C = 0$ &
 $\SW = \SC = 0$, $\SD = \SN = -\LR$; $\Delta D = \Delta N$ &
 $\Delta W = 0$ &
-$h_{jk}$ (return flow lost to or regained from $N$) \\
+Return kernels (return flow lost to or regained from $N$) \\
 6. Withdrawal source &
 $\Delta W_x \ne 0$ for some $x$, with $\sum_x \Delta W_x = 0$ &
 $\Delta X = 0$ for every $X$; $\SW = \SD = \LR = 0$ &
 $\Delta W = 0$; $\Delta W_x \ne 0$ &
-$g_{xk}$ only \\
+Withdrawal kernels only \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -179,7 +179,7 @@ These identities hold regardless of the cause of the change, including changes t
 
 We identify six \emph{modes} through which a conservation practice alters the path of water from the point where the practice is applied to its fate within the basin: \emph{scale}, \emph{partition}, \emph{disposition}, \emph{return routing}, \emph{quality}, and \emph{withdrawal source} (Table~\ref{tab:modes}). We define each mode as a pure change, all else held fixed, though any given conservation practice commonly acts through several modes. In the notation above, they act as follows. Mode~1 (scale) shrinks $W$, $\Cb$, $\Cn$, $N$, and $R$ in proportion. Mode~2 (partition) holds beneficial consumption fixed, $\Delta \Cb = 0$, and changes how the rest of the withdrawal divides among $\Cn$, $N$, and $R$. Equations~\eqref{eq:dW} and~\eqref{eq:dD} then give $\Delta W = \Delta \Cn + \Delta N + \Delta R$: withdrawal falls by exactly the net decrease in these losses. Putting the freed water to use again is mode~3, and moving water between $N$ and $R$ with no change in their sum is mode~5. Mode~3 (disposition) has an on-site part, local reuse, which is part of the site action defined below, and an off-site part, the allocation of the freed water in Equation~\eqref{eq:fate}. Mode~4 (return routing) leaves $W$ and all its components unchanged and acts only through where and when return flows arrive, through the transfer kernels of Equation~\eqref{eq:routing} below. Mode~5 (quality) reclassifies return flow while withdrawal and consumption stay the same: $\Delta N = -\Delta R$, so $\Delta D = \Delta N$ although $\Delta W = 0$. Mode~6 (withdrawal source) moves withdrawal among sources or diversion points: with $W_x$ the withdrawal at source or diversion point $x$, $\Delta W_x \neq 0$ while $\sum_x \Delta W_x = 0$. It acts through the withdrawal kernels of Equation~\eqref{eq:routing}.
 
-\paragraph{The site and the bright line.} We draw one line, between the site and everything downgradient of it. The \emph{site} is the use that invests in conservation, such as a farm, a district, or a utility, with its own withdrawal points $x$ and return points $j$. \emph{Downgradient} means the surface water and groundwater that the site's withdrawals and returns reach, together with every other user of that water. Site quantities keep the plain symbols used above. Downgradient quantities carry an arrow beneath: $\dg{D}$ is depletion by downgradient users, $\dgl{\Delta W}$ is the change in their withdrawals, and a subscript marks a single node $k$, as in $\dg{D}_k$.
+\paragraph{The site and the bright line.} We draw one line, between the site and everything downgradient of it. The \emph{site} is the use that invests in conservation, such as a farm, a district, or a utility, with its own withdrawal points $x$ and return points $j$. \emph{Downgradient} means the surface water and groundwater that the site's withdrawals and returns reach, together with every other user of that water. Site quantities keep the plain symbols used above. Downgradient quantities carry an arrow beneath: $\dg{D}$ is depletion by downgradient users, and $\dgl{\Delta W}$ is the change in their withdrawals.
 
 Everything the conserver changes at the site is one \emph{site action}, written as a vector $\bm a$ of identifiable activities and investments (Appendix~\ref{app:practice}). The site action includes the conservation measure, such as lining a canal, installing fixtures, or fallowing a field. It also includes any change in how the conserver then uses water, such as irrigating more land with the water the measure saves. Let $X(\bm a)$ be the steady annual value of site component $X$ under action $\bm a$, a volume per year over a full annual cycle. State 0 is the site before the action and state 1 the site after it, and the change in each component is
 \begin{equation}\label{eq:states}
@@ -221,7 +221,7 @@ A transferee or bank draws the water again where it withdraws, and the part it d
 \]
 downgradient: transfer and banking give back the part of the freed water that is withdrawn again but not consumed.
 
-\paragraph{Where and when.} Effects on third parties, such as lost recharge, lower late-season baseflow, and shifts in timing do not appear in basin totals. To see them, we track flow at nodes. A node $k$ is any point on the river or a connected aquifer where flow matters to someone: a stream gauge, a downstream headgate, a reach with an instream flow target, or a well field. Nodes lie downgradient of the site. The site reaches node $k$ only through its withdrawal points $x$ and its return points $j$, and the kernels in Equation~\eqref{eq:routing} below carry that connection. Flow at a node is a downgradient quantity, written $\dg{Q}_k$.
+\paragraph{Where and when.} Effects on third parties, such as lost recharge, lower late-season baseflow, and shifts in timing do not appear in basin totals. To see them, we track flow at nodes. A node $k$ is any point on the river or a connected aquifer where flow matters to someone: a stream gauge, a downstream headgate, a reach with an instream flow target, or a well field. Nodes lie downgradient of the site. The site reaches node $k$ only through its withdrawal points $x$ and its return points $j$, and the kernels in Equation~\eqref{eq:routing} below carry that connection. Flow at node $k$ is written $\dg{Q}_k$. The subscript $k$ marks a specific downgradient location; a downgradient quantity without it, such as $\dg{D}$, refers to everything downgradient of the site.
 
 Whether a change at $x$ or $j$ reaches node $k$ depends on how water moves between them. In surface water, a change reaches only nodes downstream of it. Groundwater pumping is different. A well lowers the water table around it and draws water from any stream reach to which it is hydraulically connected, including reaches upstream of the well along the river. Under pumping, the local gradient reverses, so the stream feeds the aquifer, and the depletion enters the stream along the connected reaches and then travels downstream. Pumping can therefore reduce flow at a node that lies up-gradient of the well. The kernel follows hydraulic connection, not position downstream. For a node $k$ at time $t$,
 \begin{equation}\label{eq:routing}
@@ -239,11 +239,10 @@ Water left in the source is never withdrawn, so it appears only as the fall in $
 \paragraph{Three simplified cases.} Three special cases show how Equation~\eqref{eq:routing} works. Each takes one use with a surface diversion point $x$, one return point $j$, and two nodes: node $A$ between the diversion and the return point, and node $B$ below the return point. In the first two cases, any destination of an off-site allocation draws at $x$; the third adds a well.
 
 \emph{Case 1: instantaneous effects.} Suppose every connected kernel passes a change through at once. Such a kernel is the unit impulse $\delta$, for which $(\delta * f)(t) = f(t)$; in monthly time it equals one at zero lag and zero otherwise. Then $g_{xA} = g_{xB} = h_{jB} = \delta$, and $h_{jA} = 0$ because the return point lies below node $A$. Equation~\eqref{eq:routing} becomes
-\[
-  \dgl{\Delta Q}_A(t) = -\big(\Delta W_x + \dgl{\Delta W}_x\big)(t) = \lambda_s \SW(t) ,
-  \qquad
-  \dgl{\Delta Q}_B(t) = \dgl{\Delta Q}_A(t) + \big(\Delta R_j + \dgl{\Delta R}_j\big)(t) = -\big(\Delta D + \dgl{\Delta D}\big)(t) .
-\]
+\begin{align*}
+  \dgl{\Delta Q}_A(t) &= -\big(\Delta W_x + \dgl{\Delta W}_x\big)(t) = \lambda_s \SW(t) , \\
+  \dgl{\Delta Q}_B(t) &= \dgl{\Delta Q}_A(t) + \big(\Delta R_j + \dgl{\Delta R}_j\big)(t) = -\big(\Delta D + \dgl{\Delta D}\big)(t) .
+\end{align*}
 Node $A$ gains only the share of the freed water left in the source; under the bright line, that is all of it. Node $B$ gains the net depletion decrease, month by month. In the worked example of Section~\ref{sec:examples}, modernization with the freed water in trust adds 50 units at node $A$ and 3 at node $B$; with local reuse, $\SW = 0$, so it adds nothing at node $A$ and removes 39 at node $B$. With instantaneous effects, location still matters, but timing does not.
 
 \emph{Case 2: a delayed return.} Keep every kernel instantaneous except the path from the return point to node $B$, which now runs through an aquifer. Let that transfer kernel be exponential with mean lag $L$: $h_{jB}(u) = L^{-1} e^{-u/L}$ for $u \ge 0$. Node $A$ is unchanged, and node $B$ becomes
@@ -435,7 +434,7 @@ Conservation harms third parties when the conserver's withdrawal savings come pa
 \begin{enumerate}
   \item \textbf{Removing return flow that others rely on.} This circumstance arises from Type C practices in a basin where return flow is committed to downstream rights or environmental flows. Examples are lining or piping canals over a connected aquifer, drip or sprinkler conversion where deep percolation recharged an aquifer, main-line leak repair, and indoor retrofits or effluent reuse in an inland city. The signal is a large $\LR$.
   \item \textbf{Consuming the saved water again.} Local reuse under proration or on expanded acreage, and transfers to new connections or junior rights. For local reuse, which is part of the site action, the signal is negative depletion savings, $\SD < 0$, often with $\SW$ near zero. For a transfer, it is $\SW \sum_i \lambda_i d_i > \SD$. Either way, basin depletion rises, $\Delta D + \dgl{\Delta D} > 0$, and every user downstream has less water.
-  \item \textbf{Shifting water from late to early.} Cutting seepage or percolation that returned slowly moves water from the late season, when flow is usually scarce, to the diversion season. Replacing a surface diversion with pumping from a connected aquifer can have the same effect, because the stream depletion arrives months later, often in the low-flow season. The signal is negative $\dgl{\Delta Q}_k(t)$ in late months, even when $\Delta D \le 0$; long transfer or withdrawal kernels make the shift larger.
+  \item \textbf{Shifting water from late to early.} Cutting seepage or percolation that returned slowly moves water from the late season, when flow is usually scarce, to the diversion season. Replacing a surface diversion with pumping from a connected aquifer can have the same effect, because the stream depletion arrives months later, often in the low-flow season. The signal is negative $\dgl{\Delta Q}(t)$ in late months, even when $\Delta D \le 0$; long transfer or withdrawal kernels make the shift larger.
   \item \textbf{Moving gains and losses to different places.} Protected water passes the reach between the diversion and the return points. The loss of return flow falls below the return points and on wells near canals and fields. The signal is $\dgl{\Delta U}_k(t) > 0$ at nodes below the return points.
   \item \textbf{Reducing dilution or cooling.} Smaller return flows can concentrate salts and nutrients and raise stream temperatures, and less outdoor ET raises local air temperatures. The signal is in the attribute vector of each flow.
 \end{enumerate}
@@ -449,7 +448,7 @@ Two features of these circumstances matter for policy. First, legal protection o
 The framework becomes useful once analysts assign each practice in a basin its parameters and practice code. Four steps would get there.
 \begin{enumerate}
   \item \textbf{Parameter library.} Tabulate the fractions ($\Cb$, $\Cn$, $N$, $R$), return locations, and lag classes for each common Washington practice and hydrogeologic setting. Start from published practice inventories and program records. Use ranges rather than single values so that the equations propagate uncertainty; for example, a Monte Carlo draw over the fractions gives a distribution for $\phi$.
-  \item \textbf{Disclosure template.} Ask each program, funding application, and SEPA document to report $\SW$, $\SD$, $\LR$, and the $\lambda$ shares. Each should also report the expected sign of $\dgl{\Delta Q}$ at named downstream nodes in early and late season. This template turns the call for full water accounting \citep{grafton2018} into a reporting standard.
+  \item \textbf{Disclosure template.} Ask each program, funding application, and SEPA document to report $\SW$, $\SD$, $\LR$, and the $\lambda$ shares. Each should also report the expected sign of $\dgl{\Delta Q}_k$ at named downstream nodes in early and late season. This template turns the call for full water accounting \citep{grafton2018} into a reporting standard.
   \item \textbf{Basin pilot.} In Walla Walla or Yakima, estimate the transfer kernels $h_{jk}$ from existing groundwater--surface water models. Set the flow needed at named nodes from instream flow rules and water rights records. Use ET remote sensing to check $\Delta \Cb$ and $\Delta \Cn$, and compare the summed portfolio against observed depletion.
   \item \textbf{Interactive tool.} The companion web application computes $\Delta D$, $\phi$, the bar ledger, and monthly $\dgl{\Delta Q}$ for one use and one diversion \citep{yoder2026ledger}. Extend it to a network of uses and to the shortfall measure in Equation~\eqref{eq:shortfall}.
 \end{enumerate}
@@ -505,7 +504,7 @@ Accounting domain & The field, district, service area, or sub-basin over which t
 \midrule
 \multicolumn{3}{@{}l}{\emph{Site, action, savings, and losses}} \\
 Site & The use that invests in conservation, such as a farm, a district, or a utility, with its own withdrawal and return points & Plain symbols: $W$, $D$, $R$, \ldots \\
-Downgradient & The surface water and groundwater that the site's withdrawals and returns reach, and every other user of that water & Arrow beneath: $\dg{D}$, $\dgl{\Delta W}$, $\dg{D}_k$ \\
+Downgradient & The surface water and groundwater that the site's withdrawals and returns reach, and every other user of that water; a subscript $k$ marks a specific downgradient location (a node) & Arrow beneath: $\dg{D}$, $\dgl{\Delta W}$; at node $k$, $\dg{Q}_k$ \\
 Bright line & The assumption that everything downgradient (other users, legal rules, flow paths) stays as before, so only the site's own withdrawals and returns change & $\dgl{\Delta D} = 0$ \\
 Site action & Everything the conserver changes at the site: the conservation measure, such as miles of canal piped or acres fallowed, and any change in how it then uses water, such as acres irrigated & $\bm a$ (Appendix~\ref{app:practice}) \\
 Efficiency and scale parts & An optional split of a site action into a change in the water needed per unit of service and a change in how much service the site delivers; used to interpret results, not to define them & -- \\
@@ -604,19 +603,19 @@ and averaging these differences over all orders of adoption gives the Shapley at
 
 The same argument governs the split of a site action into efficiency and scale parts (Section~\ref{sec:identity}). Group the elements of $\bm a$ into those that change the water needed per unit of service and those that change the service. Equation~\eqref{eq:sequential} with two groups gives the split, and its two parts depend on which group is applied first. In case 1a of Section~\ref{sec:examples}, applying the efficiency measure first and then doubling the irrigated area gives an efficiency part of $-50$ in withdrawal and a scale part of $+50$; doubling the area first under the old technology gives $+100$ and $-100$. The totals, and so the savings, are the same either way.
 
-\paragraph{A delivery cascade.} The requirement functions can be built from the path water takes through a use. Let water pass through stages $k = 1, \dots, K$, such as main canal, lateral, field application, and root zone, or treatment plant, distribution mains, and premises. Stage $k$ receives inflow $I_k$ and divides it into shares that sum to one: beneficial consumption $b_k$, non-beneficial consumption $e_k$, non-recoverable outflow $n_k$, return flow $r_k$, and the share $p_k$ passed on to stage $k+1$. Each share is a function of $\bm a$. Inflows follow the first-order difference equation
+\paragraph{A delivery cascade.} The requirement functions can be built from the path water takes through a use. Let water pass through stages $\kappa = 1, \dots, K$, such as main canal, lateral, field application, and root zone, or treatment plant, distribution mains, and premises. Stage $\kappa$ receives inflow $I_\kappa$ and divides it into shares that sum to one: beneficial consumption $b_\kappa$, non-beneficial consumption $e_\kappa$, non-recoverable outflow $n_\kappa$, return flow $r_\kappa$, and the share $p_\kappa$ passed on to stage $\kappa+1$. Each share is a function of $\bm a$. Inflows follow the first-order difference equation
 \begin{equation}\label{eq:cascade}
-  I_{k+1} = p_k(\bm a)\, I_k , \qquad k = 1, \dots, K-1 , \qquad I_1 = W ,
+  I_{\kappa+1} = p_\kappa(\bm a)\, I_\kappa , \qquad \kappa = 1, \dots, K-1 , \qquad I_1 = W ,
 \end{equation}
 and the last stage passes nothing on ($p_K = 0$). The service fixes the inflow the last stage needs, $I_K = q(\bm a)\, y(\bm a)$, where $q$ is the gross requirement per unit of service. Solving Equation~\eqref{eq:cascade} backward gives the withdrawal requirement and each fate:
 \[
-  W(\bm a) = \frac{q\, y}{\prod_{k<K} p_k} , \qquad
-  I_k = W \prod_{j<k} p_j ,
+  W(\bm a) = \frac{q\, y}{\prod_{\kappa<K} p_\kappa} , \qquad
+  I_\kappa = W \prod_{\kappa'<\kappa} p_{\kappa'} ,
 \]
 \[
-  \Cb = \sum_k b_k I_k , \qquad \Cn = \sum_k e_k I_k , \qquad N = \sum_k n_k I_k , \qquad R = \sum_k r_k I_k .
+  \Cb = \sum_\kappa b_\kappa I_\kappa , \qquad \Cn = \sum_\kappa e_\kappa I_\kappa , \qquad N = \sum_\kappa n_\kappa I_\kappa , \qquad R = \sum_\kappa r_\kappa I_\kappa .
 \]
-Equation~\eqref{eq:Wz} holds by construction, because the shares at each stage sum to one. The cascade makes three features of the derivatives explicit. First, a change at stage $k$ scales every stage above it: $\partial \ln W / \partial \ln p_k = -1$ for $k < K$, and a change in the requirement $q$ or the service $y$ (mode~1) scales every stage. Second, consider lining the main canal so that seepage falls, $dr_1 = -dp_1 < 0$, with the canal's evaporation and outflow shares unchanged. The inflows below stage 1 do not change, and $dW = dI_1 = I_1\, dr_1 / p_1$. The marginal withdrawal savings divide as
+Equation~\eqref{eq:Wz} holds by construction, because the shares at each stage sum to one. The cascade makes three features of the derivatives explicit. First, a change at stage $\kappa$ scales every stage above it: $\partial \ln W / \partial \ln p_\kappa = -1$ for $\kappa < K$, and a change in the requirement $q$ or the service $y$ (mode~1) scales every stage. Second, consider lining the main canal so that seepage falls, $dr_1 = -dp_1 < 0$, with the canal's evaporation and outflow shares unchanged. The inflows below stage 1 do not change, and $dW = dI_1 = I_1\, dr_1 / p_1$. The marginal withdrawal savings divide as
 \[
   -dW = -\frac{I_1\, dr_1}{p_1} , \qquad
   -dD = -(b_1 + e_1 + n_1)\, \frac{I_1\, dr_1}{p_1} , \qquad
