@@ -20,14 +20,9 @@
 \node[ty] (C) at (\xc,-3.6) {\textbf{Type C}\\Return-flow cut\\(return-flow loss)\\{\scriptsize\color{black!65} lining over alluvium}};
 \node[ty] (D) at (\xd,-3.6) {\textbf{Type D}\\Re-timing and\\relocation\\{\scriptsize\color{black!65} MAR, banking, ASR}};
 
-\node[q] (q3) at (5.025,-5.7) {Where does the saved water go? On site, or off site (Equation~\eqref{eq:fate})};
+\node[q] (q3) at (5.025,-5.7) {Does the conserver put the saved water back to use on site?};
 
-\node[disp] (S) at (\xa,-7.3) {\textbf{Protected} ($\lambda_s$)\\{\scriptsize\color{black!65} depletion savings kept}};
-\node[disp] (U) at (\xb,-7.3) {\textbf{Local reuse} (on site)\\{\scriptsize\color{black!65} conserving user reuses}};
-\node[disp] (T) at (\xc,-7.3) {\textbf{Transfer} ($\lambda_t$)\\{\scriptsize\color{black!65} growth or another user}};
-\node[disp] (Bk) at (\xd,-7.3) {\textbf{Banked} ($\lambda_b$)\\{\scriptsize\color{black!65} stored for later release}};
-
-\node[res] (R) at (5.025,-9.1) {\textbf{Practice code}, e.g.\ C$\cdot$local reuse\\reported with $S_W$, $S_D$, $L_R$, $\Delta D + \dgl{\Delta D}$, and $\phi$};
+\node[res] (R) at (5.025,-7.3) {\textbf{Practice code}: the type, with ``$\cdot$local reuse'' if yes\\reported with $S_W$, $S_D$, $L_R$, and $\phi$};
 
 % q1 -> q2 (yes) and q1 -> D (no)
 \draw[arr] (q1.south -| q2.north) -- node[right, lab]{yes} (q2.north);
@@ -47,15 +42,6 @@
 \draw[draw=black!55] (bus2 -| A.south) -- (bus2 -| D.south);
 \draw[arr] (bus2 -| q3.north) -- (q3.north);
 
-% q3 -> dispositions
-\coordinate (bus3) at ($(q3.south)+(0,-0.3)$);
-\draw[draw=black!55] (q3.south) -- (bus3);
-\draw[draw=black!55] (bus3 -| S.north) -- (bus3 -| Bk.north);
-\foreach \n in {S,U,T,Bk} {\draw[arr] (bus3 -| \n.north) -- (\n.north);}
-
-% dispositions -> result
-\coordinate (bus4) at ($(S.south)+(0,-0.3)$);
-\foreach \n in {S,U,T,Bk} {\draw[draw=black!55] (\n.south) -- (\n.south |- bus4);}
-\draw[draw=black!55] (bus4 -| S.south) -- (bus4 -| Bk.south);
-\draw[arr] (bus4 -| R.north) -- (R.north);
+% q3 -> result
+\draw[arr] (q3.south) -- (R.north);
 \end{tikzpicture}

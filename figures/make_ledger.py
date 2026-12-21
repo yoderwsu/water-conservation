@@ -10,16 +10,19 @@ Writes, in figures/:
 
 Each scenario has rows, one per path of its use. CSV columns:
   scenario, pair, title, short (name of the after bar), before_label (name of the before bar),
-  supply (word under each bar), left_label (name for protected water),
-  part, label, kind, before, after_practice, share_protected, share_local_reuse, share_transfer,
-  transfer_depletion, transfer_consumed_part, transfer_return_part.
+  supply (word under each bar), left_label (name for water left in the source),
+  part, label, kind, before, after_practice, share_left, share_local_reuse, share_reuse_new,
+  reuse_depletion, reuse_consumed_part, reuse_return_part.
 kind is one of ben (beneficial consumption C_b), oth (non-beneficial consumption C_n), sink (non-recoverable
 outflow N), late (return flow via an aquifer), early (quick return flow). Depletion D = ben + oth + sink;
 return flow R = late + early.
 
-States follow the manuscript: 0 (before), tau (practice in place, freed water not yet used), 1 (after).
-Freed water F = W^0 - W^tau is left in the source (protected), reused locally in the post-practice
-mix of paths (Equation 6), or transferred to another user who consumes a fraction transfer_depletion.
+States follow the manuscript: 0 (before the site action) and 1 (after). after_practice gives the
+measure alone. The water it saves, F, is left in the source (share_left) or put back to use on site
+(local reuse): either in the measure's own mix of paths (share_local_reuse) or in a new use, such as
+new homes, that consumes a fraction reuse_depletion (share_reuse_new). Savings in the manuscript are
+for the whole site action: S_W = W0 - W1, S_D = D0 - D1. The measure-alone point is drawn as a hollow
+dot where local reuse follows it.
 """
 import argparse
 import csv
@@ -62,9 +65,9 @@ def load():
     for r in csv.DictReader(open(DATA, encoding="utf-8")):
         s = sc.setdefault(r["scenario"], {k: r[k] for k in ("scenario", "pair", "title", "short", "before_label", "supply", "left_label")}
                           | {"parts": [], "b": {}, "tau": {},
-                             "ls": float(r["share_protected"]), "lu": float(r["share_local_reuse"]),
-                             "lt": float(r["share_transfer"]), "dt": float(r["transfer_depletion"]),
-                             "tc": r["transfer_consumed_part"], "tr": r["transfer_return_part"]})
+                             "ls": float(r["share_left"]), "lu": float(r["share_local_reuse"]),
+                             "lt": float(r["share_reuse_new"]), "dt": float(r["reuse_depletion"]),
+                             "tc": r["reuse_consumed_part"], "tr": r["reuse_return_part"]})
         s["parts"].append((r["part"], r["label"], r["kind"]))
         s["b"][r["part"]] = float(r["before"])
         s["tau"][r["part"]] = float(r["after_practice"])
@@ -92,12 +95,13 @@ def compute(s):
     s["F"], s["Fwet"] = F, s["D0"] - s["Dt"]
     s["Fdry"] = F - s["Fwet"]
     s["dW"], s["dD"] = s["W1"] - s["W0"], s["D1"] - s["D0"]
-    s["phi"] = -s["dD"] / F if F else float("nan")
-    # Practice code, as in Section 5: A if beneficial consumption falls, else B or C by the larger part of F.
+    s["SW"], s["SD"] = s["W0"] - s["W1"], s["D0"] - s["D1"]
+    s["phi"] = s["SD"] / s["SW"] if abs(s["SW"]) > 1e-9 else float("nan")
+    # Practice code, as in Section 5, read from the measure alone: A if beneficial consumption falls,
+    # else B or C by the larger part of F; flagged "local reuse" if the saved water is used again on site.
     dcb = sum(t[k] - b[k] for k in kind if kind[k] == "ben")
     typ = "D" if abs(F) < 0.5 else "A" if -dcb > 0.05 * F else "B" if s["Fwet"] > s["Fdry"] else "C"
-    disp = max((s["ls"], "protected"), (s["lu"], "local reuse"), (s["lt"], "transfer"))[1]
-    s["code"] = f"{typ}·{disp}"
+    s["code"] = typ + ("·local reuse" if s["lu"] + s["lt"] > 0 else "")
     s["letter"] = s["scenario"][1:] if len(s["scenario"]) > 1 else ""
 
 
@@ -271,8 +275,8 @@ def pair_figure(sc, pair, out):
 
 
 def overview(sc, out):
-    groups = [("(a) Same practice, two uses of the freed water", ["1a", "1b", "2a", "2b"], (-56, 6), (-8, 44)),
-              ("(b) Different practices or settings,\nfreed water protected", ["3a", "3b", "4a", "4b", "5"], (-30, 6), (-24, 9))]
+    groups = [("(a) Same measure, with and without local reuse", ["1a", "1b", "2a", "2b"], (-56, 6), (-8, 44)),
+              ("(b) Different practices or settings,\nno local reuse", ["3a", "3b", "4a", "4b", "5"], (-30, 6), (-24, 9))]
     tag = {"1a": (2, 1.5, "left"), "1b": (0, -3.5, "center"), "2a": (2, 0, "left"), "2b": (0, 3, "center"),
            "3a": (-2, 0, "right"), "3b": (0, -2.6, "center"), "4a": (-2, 0, "right"), "4b": (1.6, -1.6, "left"), "5": (2, 2.2, "left")}
     fig = plt.figure(figsize=(6.5, 3.35))
@@ -282,7 +286,7 @@ def overview(sc, out):
         diagonals(ax, xl, xh, yl, yh, 10, label_r=False)
         ax.axhline(0, color="#888", lw=0.7); ax.axvline(0, color="#888", lw=0.7)
         if gi == 0:
-            ax.text(-30, 0.6, "net depletion unchanged", ha="center", va="bottom", fontsize=5.6, color="#8f99a0")
+            ax.text(-30, 0.6, "depletion unchanged", ha="center", va="bottom", fontsize=5.6, color="#8f99a0")
         dot(ax, (0, 0), BASEC)
         ax.text(0.8, -1.2, "Before", fontsize=6.4, color=BASEC, va="top", fontweight="bold")
         for k in keys:
@@ -366,8 +370,8 @@ def main():
         for name, fig in figs.items():
             fig.savefig(Path(args.png) / f"{name}.png", dpi=170, bbox_inches="tight", facecolor="white")
     for s in sc.values():
-        print(f"{s['scenario']:>3} {s['code']:<16} F {fmt(s['F']):>4} wet {fmt(s['Fwet']):>4} dry {fmt(s['Fdry']):>4} "
-              f"dW {sgn(s['dW']):>5} dD {sgn(s['dD']):>5} phi {s['phi']:+.2f}")
+        print(f"{s['scenario']:>3} {s['code']:<16} S_W {fmt(s['SW']):>4} S_D {fmt(s['SD']):>5} L_R {fmt(s['SW'] - s['SD']):>5} "
+              f"phi {s['phi']:+.2f}")
 
 
 if __name__ == "__main__":

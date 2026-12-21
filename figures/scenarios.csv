@@ -1,4 +1,4 @@
-scenario,pair,title,short,before_label,supply,left_label,part,label,kind,before,after_practice,share_protected,share_local_reuse,share_transfer,transfer_depletion,transfer_consumed_part,transfer_return_part
+scenario,pair,title,short,before_label,supply,left_label,part,label,kind,before,after_practice,share_left,share_local_reuse,share_reuse_new,reuse_depletion,reuse_consumed_part,reuse_return_part
 1a,1,"Irrigation efficiency, withdrawal held constant",Same withdrawal,Before,diverted,Left in river,crop,Crop ET,ben,40,40,0,1,0,0,,
 1a,1,"Irrigation efficiency, withdrawal held constant",Same withdrawal,Before,diverted,Left in river,oet,Other ET,oth,5,2,0,1,0,0,,
 1a,1,"Irrigation efficiency, withdrawal held constant",Same withdrawal,Before,diverted,Left in river,seep,Seepage + percolation,late,45,6,0,1,0,0,,
@@ -7,10 +7,10 @@ scenario,pair,title,short,before_label,supply,left_label,part,label,kind,before,
 1b,1,"Irrigation efficiency, consumptive use held constant",Same consumption,Before,diverted,Left in river,oet,Other ET,oth,5,2,1,0,0,0,,
 1b,1,"Irrigation efficiency, consumptive use held constant",Same consumption,Before,diverted,Left in river,seep,Seepage + percolation,late,45,6,1,0,0,0,,
 1b,1,"Irrigation efficiency, consumptive use held constant",Same consumption,Before,diverted,Left in river,tail,Tailwater,early,10,2,1,0,0,0,,
-2a,2,"Indoor fixtures, freed water serves new homes",New homes,Before,withdrawn,Left in river,out,Outdoor ET,ben,30,30,0,0,1,0.45,out,eff
-2a,2,"Indoor fixtures, freed water serves new homes",New homes,Before,withdrawn,Left in river,oev,Other evaporation,oth,3,3,0,0,1,0.45,out,eff
-2a,2,"Indoor fixtures, freed water serves new homes",New homes,Before,withdrawn,Left in river,perc,Outdoor percolation + leaks,late,12,12,0,0,1,0.45,out,eff
-2a,2,"Indoor fixtures, freed water serves new homes",New homes,Before,withdrawn,Left in river,eff,Indoor effluent,early,55,43,0,0,1,0.45,out,eff
+2a,2,"Indoor fixtures, saved water serves new homes",New homes,Before,withdrawn,Left in river,out,Outdoor ET,ben,30,30,0,0,1,0.45,out,eff
+2a,2,"Indoor fixtures, saved water serves new homes",New homes,Before,withdrawn,Left in river,oev,Other evaporation,oth,3,3,0,0,1,0.45,out,eff
+2a,2,"Indoor fixtures, saved water serves new homes",New homes,Before,withdrawn,Left in river,perc,Outdoor percolation + leaks,late,12,12,0,0,1,0.45,out,eff
+2a,2,"Indoor fixtures, saved water serves new homes",New homes,Before,withdrawn,Left in river,eff,Indoor effluent,early,55,43,0,0,1,0.45,out,eff
 2b,2,"Indoor fixtures, withdrawal reduced",Withdrawal reduced,Before,withdrawn,Left in river,out,Outdoor ET,ben,30,30,1,0,0,0,,
 2b,2,"Indoor fixtures, withdrawal reduced",Withdrawal reduced,Before,withdrawn,Left in river,oev,Other evaporation,oth,3,3,1,0,0,0,,
 2b,2,"Indoor fixtures, withdrawal reduced",Withdrawal reduced,Before,withdrawn,Left in river,perc,Outdoor percolation + leaks,late,12,12,1,0,0,0,,
