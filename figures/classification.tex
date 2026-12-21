@@ -12,7 +12,7 @@
 % Column x-positions for the four types/dispositions
 \def\xa{0}\def\xb{3.35}\def\xc{6.7}\def\xd{10.05}
 
-\node[q] (q1) at (5.025,0) {Does it reduce withdrawal \mbox{($S_W>0$)}?};
+\node[q] (q1) at (5.025,0) {Does the measure alone reduce withdrawal \mbox{($S_W>0$)}?};
 \node[q, text width=6.4cm] (q2) at (\xb,-1.45) {Cuts beneficial consumption? If not, is $S_W$ mostly\\$S_D$ or $L_R$? (Equation~\eqref{eq:freed})};
 
 \node[ty] (A) at (\xa,-3.6) {\textbf{Type A}\\Depletion cut,\\service cut\\{\scriptsize\color{black!65} fallowing, xeriscape}};
@@ -20,14 +20,14 @@
 \node[ty] (C) at (\xc,-3.6) {\textbf{Type C}\\Return-flow cut\\(return-flow loss)\\{\scriptsize\color{black!65} lining over alluvium}};
 \node[ty] (D) at (\xd,-3.6) {\textbf{Type D}\\Re-timing and\\relocation\\{\scriptsize\color{black!65} MAR, banking, ASR}};
 
-\node[q] (q3) at (5.025,-5.7) {Where does $S_W$ go? (Equation~\eqref{eq:fate}, $\lambda$ shares)};
+\node[q] (q3) at (5.025,-5.7) {Where does the saved water go? On site, or off site (Equation~\eqref{eq:fate})};
 
 \node[disp] (S) at (\xa,-7.3) {\textbf{Protected} ($\lambda_s$)\\{\scriptsize\color{black!65} depletion savings kept}};
-\node[disp] (U) at (\xb,-7.3) {\textbf{Local reuse} ($\lambda_u$)\\{\scriptsize\color{black!65} conserving user reuses}};
+\node[disp] (U) at (\xb,-7.3) {\textbf{Local reuse} (on site)\\{\scriptsize\color{black!65} conserving user reuses}};
 \node[disp] (T) at (\xc,-7.3) {\textbf{Transfer} ($\lambda_t$)\\{\scriptsize\color{black!65} growth or another user}};
 \node[disp] (Bk) at (\xd,-7.3) {\textbf{Banked} ($\lambda_b$)\\{\scriptsize\color{black!65} stored for later release}};
 
-\node[res] (R) at (5.025,-9.1) {\textbf{Practice code}, e.g.\ C$\cdot$local reuse\\reported with $S_W$, $S_D$, $L_R$, $\Delta D$, and $\phi$};
+\node[res] (R) at (5.025,-9.1) {\textbf{Practice code}, e.g.\ C$\cdot$local reuse\\reported with $S_W$, $S_D$, $L_R$, $\Delta D + \dgl{\Delta D}$, and $\phi$};
 
 % q1 -> q2 (yes) and q1 -> D (no)
 \draw[arr] (q1.south -| q2.north) -- node[right, lab]{yes} (q2.north);
@@ -37,7 +37,7 @@
 \coordinate (bus1) at ($(q2.south)+(0,-0.35)$);
 \draw[draw=black!55] (q2.south) -- (bus1);
 \draw[draw=black!55] (bus1 -| A.north) -- (bus1 -| C.north);
-\draw[arr] (bus1 -| A.north) -- node[right, lab]{$\Delta^{\tau} C_b<0$} (A.north);
+\draw[arr] (bus1 -| A.north) -- node[right, lab]{$\Delta C_b<0$} (A.north);
 \draw[arr] (bus1 -| B.north) -- node[right, lab]{no; $S_D$} (B.north);
 \draw[arr] (bus1 -| C.north) -- node[right, lab]{no; $L_R$} (C.north);
 
