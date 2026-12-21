@@ -221,11 +221,11 @@ A transferee or bank draws the water again where it withdraws, and the part it d
 \]
 downgradient: transfer and banking give back the part of the freed water that is withdrawn again but not consumed.
 
-\paragraph{Where and when.} Effects on third parties, such as lost recharge, lower late-season baseflow, and shifts in timing do not appear in basin totals. To see them, we track flow at nodes. A node $k$ is any point on the river or a connected aquifer where flow matters to someone: a stream gauge, a downstream headgate, a reach with an instream flow target, or a well field. Nodes lie downgradient of the site. The site reaches node $k$ only through its withdrawal points $x$ and its return points $j$, and the kernels in Equation~\eqref{eq:routing} below carry that connection. Flow $Q_k$ is defined only at nodes, so it needs no arrow.
+\paragraph{Where and when.} Effects on third parties, such as lost recharge, lower late-season baseflow, and shifts in timing do not appear in basin totals. To see them, we track flow at nodes. A node $k$ is any point on the river or a connected aquifer where flow matters to someone: a stream gauge, a downstream headgate, a reach with an instream flow target, or a well field. Nodes lie downgradient of the site. The site reaches node $k$ only through its withdrawal points $x$ and its return points $j$, and the kernels in Equation~\eqref{eq:routing} below carry that connection. Flow at a node is a downgradient quantity, written $\dg{Q}_k$.
 
 Whether a change at $x$ or $j$ reaches node $k$ depends on how water moves between them. In surface water, a change reaches only nodes downstream of it. Groundwater pumping is different. A well lowers the water table around it and draws water from any stream reach to which it is hydraulically connected, including reaches upstream of the well along the river. Under pumping, the local gradient reverses, so the stream feeds the aquifer, and the depletion enters the stream along the connected reaches and then travels downstream. Pumping can therefore reduce flow at a node that lies up-gradient of the well. The kernel follows hydraulic connection, not position downstream. For a node $k$ at time $t$,
 \begin{equation}\label{eq:routing}
-  \Delta Q_k(t) \;=\; -\sum_{x} \big(g_{xk} * (\Delta W_x + \dgl{\Delta W}_x)\big)(t)
+  \dgl{\Delta Q}_k(t) \;=\; -\sum_{x} \big(g_{xk} * (\Delta W_x + \dgl{\Delta W}_x)\big)(t)
   \;+\; \sum_{j} \big(h_{jk} * (\Delta R_j + \dgl{\Delta R}_j)\big)(t) .
 \end{equation}
 Here $\Delta W_x$ is the site's change in withdrawal at source or diversion point $x$, and $\Delta R_j$ is its change in return flow at return location $j$. Each reaches node $k$ through a kernel that represents lag and attenuation: a withdrawal kernel $g_{xk}$ or a transfer kernel $h_{jk}$ ($*$ denotes convolution). Under the bright line, the kernels are those of state 0 and the downgradient terms are zero, so only the site's own changes move flow. An off-site allocation adds the changes at its destinations' draw and return points:
@@ -240,33 +240,33 @@ Water left in the source is never withdrawn, so it appears only as the fall in $
 
 \emph{Case 1: instantaneous effects.} Suppose every connected kernel passes a change through at once. Such a kernel is the unit impulse $\delta$, for which $(\delta * f)(t) = f(t)$; in monthly time it equals one at zero lag and zero otherwise. Then $g_{xA} = g_{xB} = h_{jB} = \delta$, and $h_{jA} = 0$ because the return point lies below node $A$. Equation~\eqref{eq:routing} becomes
 \[
-  \Delta Q_A(t) = -\big(\Delta W_x + \dgl{\Delta W}_x\big)(t) = \lambda_s \SW(t) ,
+  \dgl{\Delta Q}_A(t) = -\big(\Delta W_x + \dgl{\Delta W}_x\big)(t) = \lambda_s \SW(t) ,
   \qquad
-  \Delta Q_B(t) = \Delta Q_A(t) + \big(\Delta R_j + \dgl{\Delta R}_j\big)(t) = -\big(\Delta D + \dgl{\Delta D}\big)(t) .
+  \dgl{\Delta Q}_B(t) = \dgl{\Delta Q}_A(t) + \big(\Delta R_j + \dgl{\Delta R}_j\big)(t) = -\big(\Delta D + \dgl{\Delta D}\big)(t) .
 \]
 Node $A$ gains only the share of the freed water left in the source; under the bright line, that is all of it. Node $B$ gains the net depletion decrease, month by month. In the worked example of Section~\ref{sec:examples}, modernization with the freed water in trust adds 50 units at node $A$ and 3 at node $B$; with local reuse, $\SW = 0$, so it adds nothing at node $A$ and removes 39 at node $B$. With instantaneous effects, location still matters, but timing does not.
 
 \emph{Case 2: a delayed return.} Keep every kernel instantaneous except the path from the return point to node $B$, which now runs through an aquifer. Let that transfer kernel be exponential with mean lag $L$: $h_{jB}(u) = L^{-1} e^{-u/L}$ for $u \ge 0$. Node $A$ is unchanged, and node $B$ becomes
 \[
-  \Delta Q_B(t) = -\Delta W_x(t) + \int_0^{\infty} \frac{1}{L}\, e^{-u/L}\, \Delta R_j(t-u)\, du .
+  \dgl{\Delta Q}_B(t) = -\Delta W_x(t) + \int_0^{\infty} \frac{1}{L}\, e^{-u/L}\, \Delta R_j(t-u)\, du .
 \]
 The first term changes flow at node $B$ during the diversion season. The second spreads the change in return flow over the following months, with a mean delay of $L$. For a practice that cuts seepage, node $B$ gains water early in the season and has less later, while its total over a steady annual cycle remains $-\Delta D$, because the kernel integrates to one. The companion web application uses this two-node form \citep{yoder2026ledger}.
 
 \emph{Case 3: a delayed withdrawal.} Now suppose the use replaces part of its surface diversion with pumping from a well $w$, a pure change of withdrawal source (mode~6). In each month the diversion falls by the amount the well pumps, $\Delta W_x(t) = -p(t)$ and $\Delta W_w(t) = p(t)$, and nothing else changes, so $\SW = 0$, $\Delta R_j = 0$, and $\Delta D = 0$. Let the well be hydraulically connected to the stream between nodes $A$ and $B$. Then $g_{xA} = g_{xB} = \delta$, $g_{wA} = 0$, and the delay sits in the stream-depletion kernel $g_{wB}$. Take it as exponential with mean lag $T$, a simple stand-in for the analytical solutions of \citet{glover1954}:
 \[
-  \Delta Q_A(t) = p(t) ,
+  \dgl{\Delta Q}_A(t) = p(t) ,
   \qquad
-  \Delta Q_B(t) = p(t) - \int_0^{\infty} \frac{1}{T}\, e^{-u/T}\, p(t-u)\, du .
+  \dgl{\Delta Q}_B(t) = p(t) - \int_0^{\infty} \frac{1}{T}\, e^{-u/T}\, p(t-u)\, du .
 \]
 Node $A$ gains every unit the diversion no longer takes, at once. Node $B$ gains during the pumping season and has less flow later, as the stream depletion arrives; its total over a steady annual cycle is zero. The practice saves no water, yet it moves flow at node $B$ from late in the year to early, the timing shift that harms late-season users downstream. If the well instead draws on a reach above node $A$, node $A$ also bears the delayed depletion.
 
-\paragraph{Water availability.} A change in flow matters to other water users and to the environment only where flow is short. For each node $k$ and time $t$, let $\underline{Q}_k(t)$ be the flow needed there, such as an instream flow target or the demands of users who depend on flow at $k$. The shortfall at $k$ and its change from state 0 to state 1 are
+\paragraph{Water availability.} A change in flow matters to other water users and to the environment only where flow is short. For each node $k$ and time $t$, let $\dg{Q}^*_k(t)$ be the flow needed there, such as an instream flow target or the demands of users who depend on flow at $k$. The shortfall at $k$ and its change from state 0 to state 1 are
 \begin{equation}\label{eq:shortfall}
-  U_k(t) \;=\; \max\big(0,\ \underline{Q}_k(t) - Q_k(t)\big) ,
+  \dg{U}_k(t) \;=\; \max\big(0,\ \dg{Q}^*_k(t) - \dg{Q}_k(t)\big) ,
   \qquad
-  \Delta U_k(t) \;=\; U^1_k(t) - U^0_k(t) ,
+  \dgl{\Delta U}_k(t) \;=\; \dg{U}^1_k(t) - \dg{U}^0_k(t) ,
 \end{equation}
-where $Q^1_k(t) = Q^0_k(t) + \Delta Q_k(t)$ from Equation~\eqref{eq:routing}. Where flow exceeds the need in both states, $\Delta U_k(t) = 0$: the change in flow passes by without affecting anyone. Where flow falls short in both states, $\Delta U_k(t) = -\Delta Q_k(t)$, so each unit of lost flow is a unit of lost availability. A practice harms no one downstream if $\Delta U_k(t) \le 0$ at every node and time. This condition is a physical counterpart to the Washington requirement that net water savings not impair existing rights \citep{rcw9042020}. A practice can reduce basin depletion ($\Delta D < 0$) and still fail the condition. That happens when its gains arrive where and when flow is plentiful and its losses arrive where and when flow is short. The need $\underline{Q}_k(t)$ lumps together all demands at a node. The shortfall also gives committed return flow (Table~\ref{tab:parameters}) a precise meaning: return flow whose loss raises a shortfall, $\Delta U_k(t) > 0$, at some node. The framework thus tracks how much water a practice leaves for use off site, and when and where that water arrives, but not how it is shared among downstream users. When a practice consumes less water on site, more is available downstream, and the reverse. That water has value whether a downstream user diverts it or it stays in the stream and provides ecosystem services. Dividing it, or a shortfall, among individual rights holders requires an allocation rule, such as prior appropriation, which we leave for future work.
+where $\dg{Q}^1_k(t) = \dg{Q}^0_k(t) + \dgl{\Delta Q}_k(t)$ from Equation~\eqref{eq:routing}. Where flow exceeds the need in both states, $\dgl{\Delta U}_k(t) = 0$: the change in flow passes by without affecting anyone. Where flow falls short in both states, $\dgl{\Delta U}_k(t) = -\dgl{\Delta Q}_k(t)$, so each unit of lost flow is a unit of lost availability. A practice harms no one downstream if $\dgl{\Delta U}_k(t) \le 0$ at every node and time. This condition is a physical counterpart to the Washington requirement that net water savings not impair existing rights \citep{rcw9042020}. A practice can reduce basin depletion ($\Delta D < 0$) and still fail the condition. That happens when its gains arrive where and when flow is plentiful and its losses arrive where and when flow is short. The need $\dg{Q}^*_k(t)$ lumps together all demands at a node. The shortfall also gives committed return flow (Table~\ref{tab:parameters}) a precise meaning: return flow whose loss raises a shortfall, $\dgl{\Delta U}_k(t) > 0$, at some node. The framework thus tracks how much water a practice leaves for use off site, and when and where that water arrives, but not how it is shared among downstream users. When a practice consumes less water on site, more is available downstream, and the reverse. That water has value whether a downstream user diverts it or it stays in the stream and provides ecosystem services. Dividing it, or a shortfall, among individual rights holders requires an allocation rule, such as prior appropriation, which we leave for future work.
 
 \paragraph{Co-effects.} We can also attach to each flow an attribute vector such as heat, salinity, nutrients, or temperature. For example, the loss of evaporative cooling at a site scales with the local ET reduction, $-L_v (\Delta \Cb + \Delta \Cn)$, where $L_v$ is the latent heat of vaporization. Water quality effects follow $\Delta R$ and the loads in that return flow.
 
@@ -347,7 +347,7 @@ Two charts display the framework. A \emph{bar ledger} shows where each unit of a
 \caption{All nine cases of Table~\ref{tab:scenarios} as changes from their own baselines, $\Delta W$ and $\Delta D$. A dark arrow ending at a hollow dot shows the measure alone, where local reuse or a transfer moves the result away from it. A colored arrow shows the local reuse on site (1a) or the transfer off site (2a); for 2a, the end point includes the transferee. Grey lines of slope one mark equal changes in return flow. (a) Pairs that differ only in the use of the freed water. (b) Pairs that differ in setting, practice, or technology, with the freed water protected. Case 5 ($\Delta W = -96$, $\Delta D = +2$) lies off the scale to the left.}\label{fig:plane}
 \end{figure}
 
-\paragraph{Companion charts.} Both charts show annual volumes, so neither shows timing or location. Three companion charts cover them. A \emph{hydrograph difference plot} shows $\Delta Q_k(t)$ from Equation~\eqref{eq:routing} at two or three named nodes, by month. It displays the early gains and late losses that net to $-\Delta D$. Shading the months in which flow falls short of its need marks the changes that alter availability under Equation~\eqref{eq:shortfall}. A \emph{network schematic} shows diversion points, return points, and receiving users or reaches, with arrows sized by the lost return flow, $-\Delta R$. It identifies who sits between a diversion and its return. The \emph{classification flow} (Figure~\ref{fig:classification}) assigns the practice code. A companion web application draws the bar ledger and the hydrograph difference plot interactively for one use and one diversion \citep{yoder2026ledger}.
+\paragraph{Companion charts.} Both charts show annual volumes, so neither shows timing or location. Three companion charts cover them. A \emph{hydrograph difference plot} shows $\dgl{\Delta Q}_k(t)$ from Equation~\eqref{eq:routing} at two or three named nodes, by month. It displays the early gains and late losses that net to $-\Delta D$. Shading the months in which flow falls short of its need marks the changes that alter availability under Equation~\eqref{eq:shortfall}. A \emph{network schematic} shows diversion points, return points, and receiving users or reaches, with arrows sized by the lost return flow, $-\Delta R$. It identifies who sits between a diversion and its return. The \emph{classification flow} (Figure~\ref{fig:classification}) assigns the practice code. A companion web application draws the bar ledger and the hydrograph difference plot interactively for one use and one diversion \citep{yoder2026ledger}.
 
 % ===========================================================================
 \section{Worked illustrations}\label{sec:examples}
@@ -435,8 +435,8 @@ Conservation harms third parties when the conserver's withdrawal savings come pa
 \begin{enumerate}
   \item \textbf{Removing return flow that others rely on.} This circumstance arises from Type C practices in a basin where return flow is committed to downstream rights or environmental flows. Examples are lining or piping canals over a connected aquifer, drip or sprinkler conversion where deep percolation recharged an aquifer, main-line leak repair, and indoor retrofits or effluent reuse in an inland city. The signal is a large $\LR$.
   \item \textbf{Consuming the saved water again.} Local reuse under proration or on expanded acreage, and transfers to new connections or junior rights. For local reuse, which is part of the site action, the signal is negative depletion savings, $\SD < 0$, often with $\SW$ near zero. For a transfer, it is $\SW \sum_i \lambda_i d_i > \SD$. Either way, basin depletion rises, $\Delta D + \dgl{\Delta D} > 0$, and every user downstream has less water.
-  \item \textbf{Shifting water from late to early.} Cutting seepage or percolation that returned slowly moves water from the late season, when flow is usually scarce, to the diversion season. Replacing a surface diversion with pumping from a connected aquifer can have the same effect, because the stream depletion arrives months later, often in the low-flow season. The signal is negative $\Delta Q_k(t)$ in late months, even when $\Delta D \le 0$; long transfer or withdrawal kernels make the shift larger.
-  \item \textbf{Moving gains and losses to different places.} Protected water passes the reach between the diversion and the return points. The loss of return flow falls below the return points and on wells near canals and fields. The signal is $\Delta U_k(t) > 0$ at nodes below the return points.
+  \item \textbf{Shifting water from late to early.} Cutting seepage or percolation that returned slowly moves water from the late season, when flow is usually scarce, to the diversion season. Replacing a surface diversion with pumping from a connected aquifer can have the same effect, because the stream depletion arrives months later, often in the low-flow season. The signal is negative $\dgl{\Delta Q}_k(t)$ in late months, even when $\Delta D \le 0$; long transfer or withdrawal kernels make the shift larger.
+  \item \textbf{Moving gains and losses to different places.} Protected water passes the reach between the diversion and the return points. The loss of return flow falls below the return points and on wells near canals and fields. The signal is $\dgl{\Delta U}_k(t) > 0$ at nodes below the return points.
   \item \textbf{Reducing dilution or cooling.} Smaller return flows can concentrate salts and nutrients and raise stream temperatures, and less outdoor ET raises local air temperatures. The signal is in the attribute vector of each flow.
 \end{enumerate}
 
@@ -449,9 +449,9 @@ Two features of these circumstances matter for policy. First, legal protection o
 The framework becomes useful once analysts assign each practice in a basin its parameters and practice code. Four steps would get there.
 \begin{enumerate}
   \item \textbf{Parameter library.} Tabulate the fractions ($\Cb$, $\Cn$, $N$, $R$), return locations, and lag classes for each common Washington practice and hydrogeologic setting. Start from published practice inventories and program records. Use ranges rather than single values so that the equations propagate uncertainty; for example, a Monte Carlo draw over the fractions gives a distribution for $\phi$.
-  \item \textbf{Disclosure template.} Ask each program, funding application, and SEPA document to report $\SW$, $\SD$, $\LR$, and the $\lambda$ shares. Each should also report the expected sign of $\Delta Q$ at named downstream nodes in early and late season. This template turns the call for full water accounting \citep{grafton2018} into a reporting standard.
+  \item \textbf{Disclosure template.} Ask each program, funding application, and SEPA document to report $\SW$, $\SD$, $\LR$, and the $\lambda$ shares. Each should also report the expected sign of $\dgl{\Delta Q}$ at named downstream nodes in early and late season. This template turns the call for full water accounting \citep{grafton2018} into a reporting standard.
   \item \textbf{Basin pilot.} In Walla Walla or Yakima, estimate the transfer kernels $h_{jk}$ from existing groundwater--surface water models. Set the flow needed at named nodes from instream flow rules and water rights records. Use ET remote sensing to check $\Delta \Cb$ and $\Delta \Cn$, and compare the summed portfolio against observed depletion.
-  \item \textbf{Interactive tool.} The companion web application computes $\Delta D$, $\phi$, the bar ledger, and monthly $\Delta Q$ for one use and one diversion \citep{yoder2026ledger}. Extend it to a network of uses and to the shortfall measure in Equation~\eqref{eq:shortfall}.
+  \item \textbf{Interactive tool.} The companion web application computes $\Delta D$, $\phi$, the bar ledger, and monthly $\dgl{\Delta Q}$ for one use and one diversion \citep{yoder2026ledger}. Extend it to a network of uses and to the shortfall measure in Equation~\eqref{eq:shortfall}.
 \end{enumerate}
 One open question needs an early decision: where the accounting domain boundary should lie (district, sub-basin, or Water Resource Inventory Area). Non-recoverable outflow $N$ and the commitment status of $R$ both depend on that boundary.
 
@@ -500,7 +500,7 @@ Beneficial consumption & Plant use or evaporation that delivers the intended ser
 Non-beneficial consumption & Plant use or evaporation that delivers no service, such as soil and canal evaporation or ET from weeds & $\Cn$ \\
 Non-recoverable outflow & Water that leaves usable reach: a saline sink, the ocean, an export, or an aquifer too deep to pump & $N$ \\
 Return flow & Water that comes back to a usable river or aquifer: seepage, deep percolation, tailwater, leaks, or effluent & $R$ \\
-Committed return flow & Return flow on which downstream rights or environmental flows depend: return flow whose loss raises a shortfall at some node & $\Delta U_k(t) > 0$ if it falls \\
+Committed return flow & Return flow on which downstream rights or environmental flows depend: return flow whose loss raises a shortfall at some node & $\dgl{\Delta U}_k(t) > 0$ if it falls \\
 Accounting domain & The field, district, service area, or sub-basin over which the water balance of a use is closed & -- \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Site, action, savings, and losses}} \\
@@ -530,12 +530,12 @@ Banking & Freed water deliberately stored or recharged for later release & $\lam
 Depletion fraction & Share of the water a destination receives that is consumed or lost & $d_i$ \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Where and when}} \\
-Change in flow & Change in flow at a point on a river or aquifer (a node) in a given period & $\Delta Q_k(t)$ \\
+Change in flow & Change in flow at a point on a river or aquifer (a node) in a given period & $\dgl{\Delta Q}_k(t)$ \\
 Transfer kernel & How a return flow is delayed and spread out between the point where it re-enters the system and a node downstream & $h_{jk}$ \\
 Withdrawal kernel & How a change in withdrawal is delayed and spread out before it changes flow at a node downstream: at once for a surface diversion, over months to years for a well that draws down a connected stream & $g_{xk}$ \\
-Flow needed & Flow required at a node and time, such as an instream target or the demands of users who depend on flow there & $\underline{Q}_k(t)$ \\
-Shortfall & Amount by which flow falls below the flow needed (unmet need) & $U_k(t)$ \\
-No-harm condition & The practice adds to the shortfall at no node and in no period & $\Delta U_k(t) \le 0$ for all $k, t$ \\
+Flow needed & Flow required at a node and time, such as an instream target or the demands of users who depend on flow there & $\dg{Q}^*_k(t)$ \\
+Shortfall & Amount by which flow falls below the flow needed (unmet need) & $\dg{U}_k(t)$ \\
+No-harm condition & The practice adds to the shortfall at no node and in no period & $\dgl{\Delta U}_k(t) \le 0$ for all $k, t$ \\
 Third parties & Users, groundwater pumpers, and stream reaches, other than the conserver, that rely on return flow or on water a practice now consumes & -- \\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Classification (Section~\ref{sec:typology})}} \\
